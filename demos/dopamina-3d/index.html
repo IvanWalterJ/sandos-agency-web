@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOPAMINA — Personaje 3D Interactivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <main class="stage-container" id="stage-container">
+      <canvas
+        id="scene-canvas"
+        aria-label="Personaje 3D interactivo de Dopamina bailando"
+      ></canvas>
+    </main>
+
+    <div class="hud-layer" id="hud-layer">
+      <header class="hud-badge glass-pill" aria-live="polite">
+        <div class="badge-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>DOPAMINA · 3D MASCOT</span>
+        </div>
+        <h1 class="dance-title" id="dance-title">01 · Groove &amp; Bounce</h1>
+        <p class="dance-hint" id="dance-hint">
+          Hacé clic en el personaje para explosión de dopamina · Arrastrá para rotar 360°
+        </p>
+      </header>
+
+      <aside class="hud-controls glass-pill" aria-label="Controles de estilo y escena">
+        <button
+          id="btn-outline"
+          type="button"
+          class="ctrl-chip is-active"
+          aria-pressed="true"
+        >
+          Tinta Comic
+        </button>
+        <button id="btn-theme" type="button" class="ctrl-chip">
+          Fondo: Amarillo
+        </button>
+        <button id="btn-cam-mode" type="button" class="ctrl-chip">
+          Cámara: Órbita
+        </button>
+        <button
+          id="btn-music"
+          type="button"
+          class="ctrl-chip"
+          aria-pressed="false"
+        >
+          Música
+        </button>
+        <button id="btn-burst" type="button" class="ctrl-burst">
+          ¡Dopamina!
+        </button>
+      </aside>
+
+      <nav class="dance-dock glass-pill" aria-label="Selector de bailes">
+        <button id="btn-play-pause" type="button" class="dock-play-btn">
+          Pausar
+        </button>
+
+        <div class="dance-pills" role="group" aria-label="Coreografías">
+          <button type="button" class="dance-pill is-active" data-dance="groove">
+            <span class="pill-num">01</span>
+            <span>Groove</span>
+          </button>
+          <button type="button" class="dance-pill" data-dance="disco">
+            <span class="pill-num">02</span>
+            <span>Disco</span>
+          </button>
+          <button type="button" class="dance-pill" data-dance="jump">
+            <span class="pill-num">03</span>
+            <span>Salto 360°</span>
+          </button>
+          <button type="button" class="dance-pill" data-dance="shuffle">
+            <span class="pill-num">04</span>
+            <span>Shuffle</span>
+          </button>
+          <button type="button" class="dance-pill" data-dance="pose">
+            <span class="pill-num">05</span>
+            <span>Pose</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

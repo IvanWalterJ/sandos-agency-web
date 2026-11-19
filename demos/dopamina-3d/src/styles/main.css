@@ -1,0 +1,268 @@
+:root {
+  --bg-yellow: #f5c525;
+  --pill-bg: rgba(21, 20, 19, 0.88);
+  --pill-border: rgba(255, 255, 255, 0.14);
+  --text-light: #faf9f5;
+  --text-muted: #c7c3b8;
+  --accent-pink: #f483a6;
+  --accent-yellow: #f7c623;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-yellow);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100vw auto 100vh;
+}
+
+#scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+}
+
+#scene-canvas:active {
+  cursor: grabbing;
+}
+
+.hud-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.glass-pill {
+  pointer-events: auto;
+  background: var(--pill-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--pill-border);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+  color: var(--text-light);
+}
+
+.hud-badge {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 13px 17px;
+  border-radius: 16px;
+  max-width: 340px;
+}
+
+.badge-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-yellow);
+  margin-bottom: 4px;
+}
+
+.kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-pink);
+  box-shadow: 0 0 10px var(--accent-pink);
+}
+
+.dance-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.dance-hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--text-muted);
+}
+
+.hud-controls {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 8px;
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 480px;
+}
+
+.ctrl-chip,
+.ctrl-burst,
+.dock-play-btn,
+.dance-pill {
+  appearance: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ctrl-chip {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ctrl-chip:hover {
+  color: var(--text-light);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.ctrl-chip.is-active {
+  background: rgba(247, 198, 35, 0.22);
+  border-color: rgba(247, 198, 35, 0.65);
+  color: #ffe37a;
+}
+
+.ctrl-burst {
+  border: 1px solid rgba(244, 131, 166, 0.7);
+  background: linear-gradient(135deg, #f483a6, #dd5b87);
+  color: #161413;
+  border-radius: 9px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ctrl-burst:hover {
+  background: linear-gradient(135deg, #fa9bb9, #ea6b96);
+}
+
+.dance-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  padding: 8px 10px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 28px);
+  overflow-x: auto;
+}
+
+.dock-play-btn {
+  border: 1px solid rgba(247, 198, 35, 0.7);
+  background: var(--accent-yellow);
+  color: #171615;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dock-play-btn:hover {
+  background: #ffd442;
+}
+
+.dance-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.dance-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dance-pill:hover {
+  color: var(--text-light);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.dance-pill.is-active {
+  background: rgba(244, 131, 166, 0.24);
+  border-color: rgba(244, 131, 166, 0.75);
+  color: #ffffff;
+}
+
+.pill-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: var(--accent-yellow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ctrl-chip,
+  .ctrl-burst,
+  .dock-play-btn,
+  .dance-pill {
+    transition:
+      background-color 0.16s ease,
+      border-color 0.16s ease,
+      color 0.16s ease,
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ctrl-burst:active,
+  .dock-play-btn:active {
+    transform: scale(0.96);
+  }
+}
+
+button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .hud-badge {
+    max-width: 240px;
+    padding: 10px 13px;
+  }
+
+  .hud-controls {
+    max-width: 240px;
+  }
+}
