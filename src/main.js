@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import {
   BRAND,
+  BRIEF_COPY,
+  buildWhatsAppBriefUrl,
   EXPERTISES,
   FAQ_ITEMS,
   FEATURED_PROJECTS,
@@ -151,9 +153,9 @@ function renderTemplate() {
       <div class="o-introGate_content js-intro-content">
         <img src="${BRAND.logoS2}" alt="Sandos S2" width="110" height="128" class="o-introGate_s2" />
         <p class="o-introGate_lines">
-          <span>${renderBeni('HACERSE ESCUCHAR, SIN HACER RUIDO.')}</span>
-          <span>${renderBeni('MOSTRAR TODO LO QUE TU EMPRESA HACE.')}</span>
-          <span class="o-introGate_accent">${renderBeni('Y SALIR DE LA SOMBRA, PARA LIDERAR EL MERCADO.')}</span>
+          <span>${renderBeni('CREAMOS LA ESTRATEGIA.')}</span>
+          <span>${renderBeni('PRODUCIMOS EL CONTENIDO.')}</span>
+          <span class="o-introGate_accent">${renderBeni('HACEMOS QUE TU MARCA SE VEA.')}</span>
         </p>
       </div>
     </div>
@@ -172,9 +174,15 @@ function renderTemplate() {
         </span>
       </button>
 
-      <a href="#hero" class="o-header_logo js-header-logo is-hidden" aria-label="Volver arriba — Sandos">
-        <img src="${BRAND.logoS2}" alt="Sandos S2" width="32" height="32" />
-      </a>
+      <div class="o-header_centerCluster">
+        <a href="#hero" class="o-header_logo js-header-logo is-hidden" aria-label="Volver arriba — Sandos">
+          <img src="${BRAND.logoS2}" alt="Sandos S2" width="32" height="32" />
+        </a>
+        <a href="/clasica.html" class="o-versionPill" aria-label="Ver versión clásica editorial de la landing">
+          <span class="o-versionPill_dot" aria-hidden="true"></span>
+          Ver versión clásica ↗
+        </a>
+      </div>
 
       <button
         type="button"
@@ -236,14 +244,14 @@ function renderTemplate() {
 
       <div class="m-menu_panel m-menu_panel--left">
         <ul class="m-menu_links">
-          <li><a href="#hero" data-action="menu-jump">HOME</a></li>
-          <li><a href="#agence" data-action="menu-jump">AGENCIA</a></li>
-          <li><a href="#projets" data-action="menu-jump">PROYECTOS</a></li>
-          <li><a href="#expertises" data-action="menu-jump">EXPERTISES</a></li>
-          <li><a href="#process" data-action="menu-jump">PROCESO</a></li>
-          <li><a href="#why" data-action="menu-jump">${renderBeni('POR QUÉ SANDOS')}</a></li>
-          <li><a href="#faq" data-action="menu-jump">FAQ</a></li>
+          <li><a href="#hero" data-action="menu-jump">INICIO</a></li>
+          <li><a href="#team" data-action="menu-jump">NOSOTROS</a></li>
+          <li><a href="#expertises" data-action="menu-jump">SERVICIOS</a></li>
+          <li><a href="#process" data-action="menu-jump">${renderBeni('MÉTODO')}</a></li>
+          <li><a href="#projets" data-action="menu-jump">TRABAJOS</a></li>
+          <li><a href="#why" data-action="menu-jump">ESTUDIO</a></li>
           <li><a href="#contact" data-action="menu-jump">CONTACTO</a></li>
+          <li><a href="/clasica.html">${renderBeni('VERSIÓN CLÁSICA ↗')}</a></li>
         </ul>
 
         <div class="m-menu_socials">
@@ -308,12 +316,12 @@ function renderTemplate() {
 
       <div class="m-menu_panel m-menu_panel--right">
         <img src="${BRAND.logoS2}" alt="Sandos S2" width="110" height="128" class="m-menu_s2" />
-        <h2>${renderBeni('¿CHARLAMOS POR WHATSAPP?')}</h2>
+        <h2>${renderBeni('HABLEMOS SOBRE TU MARCA')}</h2>
         <p>
-          Preferimos las conversaciones directas y sin vueltas. Escribinos y te respondemos en el día para potenciar tu marca.
+          Contanos sobre tu proyecto y veamos cómo podemos trabajar juntos desde Neuquén y Buenos Aires.
         </p>
         <a href="${BRAND.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="foudre-btn foudre-btn--yellow">
-          Escribir al WhatsApp de Sandos ↗
+          Escribir por WhatsApp ↗
         </a>
       </div>
     </nav>
@@ -326,12 +334,12 @@ function renderTemplate() {
           ✕
         </button>
         <img src="${BRAND.logoS2}" alt="Sandos S2" width="68" height="79" />
-        <h3>${renderBeni('¿LLEVAMOS TU MARCA AL SIGUIENTE NIVEL?')}</h3>
+        <h3>${renderBeni('TU MARCA YA TIENE ALGO PARA CONTAR.')}</h3>
         <p>
-          +200 marcas potenciadas desde Neuquén y Buenos Aires. Mandanos un mensaje directo y coordinamos una reunión esta semana.
+          Servicios y producciones en Neuquén y Buenos Aires. Escribinos directo y coordinamos cómo potenciar tu comunicación.
         </p>
         <a href="${BRAND.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="foudre-btn foudre-btn--yellow">
-          Abrir chat en WhatsApp →
+          Hablemos sobre tu marca →
         </a>
       </div>
     </div>
@@ -367,11 +375,17 @@ function renderTemplate() {
           </div>
 
           <div class="o-homeHero_bottom">
-            <span class="a-whisperLabel">Agencia creativa 360° · NQN • BUE</span>
+            <span class="a-whisperLabel">Neuquén + Buenos Aires · Marketing, Contenido y Producción Audiovisual</span>
             <h1 class="a-displayStack">
-              <span class="a-displayLine a-displayLine--magenta">AGENCIA</span>
-              <span class="a-displayLine a-displayLine--bubblegum">CREATIVE CLUB</span>
+              <span class="a-displayLine a-displayLine--magenta">PRODUCIMOS EL CONTENIDO.</span>
+              <span class="a-displayLine a-displayLine--bubblegum">HACEMOS QUE TU MARCA SE VEA.</span>
             </h1>
+            <div class="o-homeHero_subRow">
+              <p class="o-homeHero_subCopy">${escapeHtml(BRIEF_COPY.heroSub)}</p>
+              <button type="button" class="foudre-btn foudre-btn--magenta" data-action="open-quiz">
+                ${escapeHtml(BRIEF_COPY.heroCta)} →
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -380,7 +394,7 @@ function renderTemplate() {
       <section id="agence" class="o-homeAgency">
         <div class="o-homeAgency_grid">
           <h2 class="o-homeAgency_left js-agency-left">
-            SOMOS<br />LA POTENCIA,
+            CREAMOS<br />LA ESTRATEGIA,
           </h2>
 
           <div class="m-videoPlayer js-agency-player">
@@ -423,7 +437,7 @@ function renderTemplate() {
           </div>
 
           <p class="o-homeAgency_right js-agency-right" aria-hidden="true">
-            VOS SOS<br />LA HISTORIA.
+            PRODUCIMOS<br />EL CONTENIDO.
           </p>
         </div>
       </section>
@@ -440,11 +454,11 @@ function renderTemplate() {
               </div>
 
               <h2 class="a-displayStack">
-                <span class="a-displayLine a-displayLine--magenta">ELECTRIZAMOS<br />TUS REDES,</span>
-                <span class="a-displayLine a-displayLine--bubblegum">Y TU MARCA.</span>
+                <span class="a-displayLine a-displayLine--magenta">EL CONTENIDO<br />ES NUESTRO</span>
+                <span class="a-displayLine a-displayLine--bubblegum">DIFERENCIAL.</span>
               </h2>
 
-              <span class="a-sectionMicro">AGENCIA</span>
+              <span class="a-sectionMicro">NOSOTROS · DESDE 2019</span>
             </div>
           </div>
 
@@ -512,7 +526,7 @@ function renderTemplate() {
               </div>
 
               <h2 class="a-displayStack">
-                <span class="a-displayLine a-displayLine--chalk">LOS HACEMOS,<br />VISIBLES</span>
+                <span class="a-displayLine a-displayLine--chalk">TRABAJOS REALES,<br />MARCAS VISIBLES.</span>
               </h2>
 
               <div class="o-homeProjects_avatars" role="tablist" aria-label="Seleccionar proyecto">
@@ -542,7 +556,7 @@ function renderTemplate() {
                 </a>
               </div>
 
-              <span class="a-sectionMicro a-sectionMicro--light">PROYECTOS</span>
+              <span class="a-sectionMicro a-sectionMicro--light">TRABAJOS & PORTFOLIO</span>
             </div>
 
             <div class="o-homeProjects_railViewport js-projects-viewport">
@@ -643,9 +657,9 @@ function renderTemplate() {
 
             <!-- Layer 2: Phase 1 Blush Cream copy emerging from center -->
             <div class="o-homeManifest_layer o-homeManifest_text1">
-              <div class="manifest-line"><span class="manifest-word js-m1-word">ES EL IMPACTO DE TU</span></div>
-              <div class="manifest-line"><span class="manifest-word js-m1-word">SOLIDEZ</span></div>
-              <div class="manifest-line"><span class="manifest-word js-m1-word">ES APUNTAR JUSTO</span></div>
+              <div class="manifest-line"><span class="manifest-word js-m1-word">NO PUBLICAMOS</span></div>
+              <div class="manifest-line"><span class="manifest-word js-m1-word">POR PUBLICAR</span></div>
+              <div class="manifest-line"><span class="manifest-word js-m1-word">CADA PIEZA TIENE</span></div>
             </div>
 
             <!-- Layer 3: Center-Locked Vector Lilac S2 Wipe -->
@@ -666,9 +680,9 @@ function renderTemplate() {
 
             <!-- Layer 4: Phase 3 Lipstick Magenta statement emerging from center inside pure Lilac -->
             <div class="o-homeManifest_layer o-homeManifest_text2">
-              <div class="manifest-line"><span class="manifest-word manifest-word--highlight js-m2-word">Y</span></div>
-              <div class="manifest-line"><span class="manifest-word manifest-word--highlight js-m2-word">PISAR</span></div>
-              <div class="manifest-line"><span class="manifest-word manifest-word--highlight js-m2-word">FUERTE.</span></div>
+              <div class="manifest-line"><span class="manifest-word manifest-word--highlight js-m2-word">UN</span></div>
+              <div class="manifest-line"><span class="manifest-word manifest-word--highlight js-m2-word">${renderBeni('PORQUÉ.')}</span></div>
+              <div class="manifest-line"><span class="manifest-word manifest-word--highlight js-m2-word">SIEMPRE.</span></div>
             </div>
           </div>
         </div>
@@ -680,13 +694,13 @@ function renderTemplate() {
           <div class="o-homeExpertises_grid">
             <div class="o-homeExpertises_left">
               <h2 class="a-displayStack">
-                <span class="a-displayLine a-displayLine--magenta">PENSAR BIEN<br />PARA SONAR:</span>
-                <span class="a-displayLine a-displayLine--chalk">FUERTE.</span>
+                <span class="a-displayLine a-displayLine--magenta">DE LA ESTRATEGIA<br />A LA</span>
+                <span class="a-displayLine a-displayLine--chalk">PUBLICIDAD.</span>
               </h2>
               <p class="o-homeExpertises_sub">
-                Sandos es una agencia creativa 360° fundada sobre tres pilares estratégicos concretos.
+                ${escapeHtml(BRIEF_COPY.serviceJourney.join(' → '))}
               </p>
-              <span class="a-sectionMicro">EXPERTISES</span>
+              <span class="a-sectionMicro">SERVICIOS · NQN + BUE</span>
             </div>
 
             <div class="o-homeExpertises_center">
@@ -749,11 +763,11 @@ function renderTemplate() {
             </div>
 
             <h2 class="a-displayStack">
-              <span class="a-displayLine a-displayLine--magenta">PREFERIMOS<br />ESTE ORDEN.</span>
-              <span class="a-displayLine a-displayLine--bubblegum">SIEMPRE.</span>
+              <span class="a-displayLine a-displayLine--magenta">${renderBeni('CÓMO')}<br />TRABAJAMOS.</span>
+              <span class="a-displayLine a-displayLine--bubblegum">6 PASOS.</span>
             </h2>
 
-            <span class="a-sectionMicro">MÉTODO & PROCESO</span>
+            <span class="a-sectionMicro">MÉTODO SANDOS</span>
           </div>
 
           <div class="o-homeProcess_stack">
@@ -773,10 +787,13 @@ function renderTemplate() {
 
           <div class="o-homeProcess_right">
             <p class="o-homeProcess_lead">
-              <strong>En Sandos cada proyecto sigue un método claro y probado.</strong>
+              <strong>${escapeHtml(BRIEF_COPY.methodClosing)}</strong>
             </p>
             <p>
-              Porque una comunicación B2B o comercial que convierte no se improvisa: unimos estrategia, dirección creativa, rodaje ágil y pauta para garantizar resultados reales.
+              ${escapeHtml(BRIEF_COPY.sectorsNote)}
+            </p>
+            <p class="o-homeProcess_sectors">
+              <strong>Sectores:</strong> ${escapeHtml(BRIEF_COPY.sectors.join(' · '))}.
             </p>
           </div>
         </div>
@@ -860,17 +877,17 @@ function renderTemplate() {
         </figure>
 
         <div class="o-footer_quizCard">
-          <span class="o-footer_quizEyebrow">Contacto</span>
-          <h2>CONTANOS TU HISTORIA.</h2>
+          <span class="o-footer_quizEyebrow">Contacto · Neuquén + Buenos Aires</span>
+          <h2>${renderBeni('TU MARCA YA TIENE ALGO PARA CONTAR.')}</h2>
           <p>
-            Un mini brief de 3 pasos, menos de un minuto. Recibimos tus respuestas en WhatsApp y te respondemos rápido.
+            Hagamos que valga la pena escucharlo. Contanos sobre tu proyecto y veamos cómo podemos trabajar juntos.
           </p>
           <button
             type="button"
             class="foudre-btn foudre-btn--soft"
             data-action="open-quiz"
           >
-            Lanzar el brief →
+            ${escapeHtml(BRIEF_COPY.finalCtaBtn)} →
           </button>
         </div>
       </div>
@@ -880,10 +897,11 @@ function renderTemplate() {
       </div>
 
       <div class="o-footer_meta">
-        <span>© 2026 SANDOS | Agencia Creativa 360°</span>
+        <span>© 2026 SANDOS | Agencia Creativa · Neuquén + Buenos Aires</span>
         <div class="o-footer_links">
-          <a href="${BRAND.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram (@sandosagency)</a>
-          <a href="${BRAND.whatsappUrl}" target="_blank" rel="noopener noreferrer">WhatsApp NQN • BUE</a>
+          <a href="/clasica.html">Versión Clásica</a>
+          <a href="${BRAND.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram (${BRAND.handle})</a>
+          <a href="${BRAND.whatsappUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
       </div>
     </footer>
@@ -1471,14 +1489,16 @@ setupLightDismissFallback(quizDialog);
 document.getElementById('quiz-form')?.addEventListener('submit', (event) => {
   event.preventDefault();
   const formData = new FormData(event.currentTarget);
-  const services = formData.getAll('services').join(', ') || 'Estrategia 360°';
-  const location = formData.get('location') || 'Argentina';
-  const brand = formData.get('brand') || 'Mi marca';
-  const message = encodeURIComponent(
-    `Hola Sandos! Soy ${brand} (${location}). Me interesa potenciar mi marca con: ${services}.`,
-  );
+  const waUrl = buildWhatsAppBriefUrl({
+    fullName: String(formData.get('fullName') || '').trim(),
+    brand: String(formData.get('brand') || '').trim(),
+    handleOrWeb: String(formData.get('handleOrWeb') || '').trim(),
+    whatsapp: String(formData.get('whatsapp') || '').trim(),
+    city: String(formData.get('city') || '').trim(),
+    needs: formData.getAll('needs').map(String),
+  });
   quizDialog?.close();
-  window.open(`${BRAND.whatsappUrl}?text=${message}`, '_blank', 'noopener,noreferrer');
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
 });
 
 document.addEventListener('click', (event) => {

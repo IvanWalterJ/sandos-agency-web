@@ -905,7 +905,59 @@ button {
 }
 
 .o-homeHero_bottom .a-displayLine {
-  font-size: clamp(3.5rem, 7.2vw, 6.4rem);
+  font-size: clamp(3.1rem, 6.4vw, 5.7rem);
+}
+
+.o-homeHero_subRow {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.o-homeHero_subCopy {
+  margin: 0;
+  max-width: 56ch;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.4;
+  color: var(--color-obsidian);
+}
+
+.o-header_centerCluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.o-versionPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 9999px;
+  background: rgba(13, 12, 18, 0.88);
+  color: var(--color-warm-chalk);
+  border: 1px solid rgba(255, 248, 246, 0.16);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.o-versionPill:hover {
+  background: var(--color-lipstick-magenta);
+  transform: translateY(-1px);
+}
+
+.o-versionPill_dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-yellow);
 }
 
 /* =====================================================
@@ -1606,6 +1658,11 @@ button {
   transform: translate(-20px, 10px) rotate(-4deg) scale(0.88);
   opacity: 0.72;
 }
+.expertise-photo--pos-3 {
+  z-index: 0;
+  transform: translate(12px, 18px) rotate(6deg) scale(0.84);
+  opacity: 0.52;
+}
 
 .a-chatBubble--exp {
   position: absolute;
@@ -2206,6 +2263,30 @@ button {
   background: var(--color-obsidian);
   color: var(--color-yellow);
   border-color: var(--color-obsidian);
+}
+
+.quiz-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+.o-homeProcess_sectors {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(13, 12, 18, 0.78);
+}
+
+@media (max-width: 640px) {
+  .quiz-inputs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .o-versionPill {
+    padding: 7px 11px;
+    font-size: 11px;
+  }
 }
 
 .quiz-inputs input {
