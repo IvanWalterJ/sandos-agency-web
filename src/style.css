@@ -49,12 +49,16 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.25;
   background-color: transparent;
   color: var(--color-obsidian);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+strong {
+  font-weight: 700;
 }
 
 .global-bg {
@@ -372,6 +376,7 @@ button {
 }
 
 .m-featuredProject_content {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -390,6 +395,7 @@ button {
   font-size: 24px;
   font-weight: 900;
   line-height: 0.8;
+  overflow-wrap: break-word;
 }
 
 .m-featuredProject_tags {
@@ -675,7 +681,7 @@ button {
 .a-whisperLabel {
   display: block;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-obsidian);
   margin-bottom: 12px;
 }
@@ -1121,6 +1127,7 @@ button {
 
 .o-homeTeam_leftCol,
 .o-homeTeam_centerCol {
+  min-width: 0;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -1205,6 +1212,7 @@ button {
 }
 
 .o-homeTeam_rightScroll {
+  min-width: 0;
   padding-block: 26vh 26vh;
   display: flex;
   flex-direction: column;
@@ -1250,7 +1258,7 @@ button {
   border-radius: 16px;
   background: var(--color-warm-chalk);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-obsidian);
 }
 
@@ -1614,10 +1622,16 @@ button {
   align-items: center;
 }
 
+.o-homeExpertises_left,
+.o-homeExpertises_center,
+.o-homeExpertises_right {
+  min-width: 0;
+}
+
 .o-homeExpertises_sub {
   margin: 20px 0 0;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-obsidian);
   max-width: 34ch;
 }
@@ -1753,6 +1767,7 @@ button {
 
 .o-homeProcess_left,
 .o-homeProcess_right {
+  min-width: 0;
   position: sticky;
   top: 100px;
 }
@@ -1961,6 +1976,7 @@ button {
 }
 
 .o-homeFaq_left {
+  min-width: 0;
   position: sticky;
   top: 100px;
 }

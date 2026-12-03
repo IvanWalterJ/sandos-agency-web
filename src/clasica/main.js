@@ -1,5 +1,6 @@
 import './style.css';
 import {
+  BOLD_PHRASES,
   BRAND,
   BRIEF_COPY,
   buildWhatsAppBriefUrl,
@@ -9,6 +10,7 @@ import {
   CORE_SERVICES,
   FAQ_ITEMS,
   FEATURED_PROJECTS,
+  formatRichCopy,
   NAV_ITEMS,
   PROCESS_CARDS,
 } from '../data/sandosData.js';
@@ -51,6 +53,9 @@ const BENI_ACCENT_MAP = {
 };
 
 function renderBeni(value) {
+  if (typeof __BRAND_FONT_PREVIEW__ !== 'undefined' && __BRAND_FONT_PREVIEW__) {
+    return escapeHtml(value);
+  }
   return escapeHtml(value)
     .replace(/[ÁÉÍÓÚáéíóú]/g, (ch) => `<span class="b-acc">${BENI_ACCENT_MAP[ch]}</span>`)
     .replace(/[Ññ]/g, (ch) => `<span class="b-tilde">${ch === 'Ñ' ? 'N' : 'n'}</span>`)
@@ -174,7 +179,7 @@ function renderTemplate() {
       <!-- 01. HERO -->
       <section id="inicio" class="cl-hero">
         <div class="cl-container cl-hero__grid">
-          <div class="cl-hero__copy">
+          <div class="cl-hero__head">
             <div class="cl-eyebrow-row">
               <span class="cl-pill cl-pill--blush">NEUQUÉN + BUENOS AIRES</span>
               <span class="cl-eyebrow-note">Agencia creativa · Desde 2019</span>
@@ -185,8 +190,10 @@ function renderTemplate() {
               <span class="cl-hero__line cl-hero__line--magenta">${renderBeni(BRIEF_COPY.heroLines[1])}</span>
               <span class="cl-hero__line cl-hero__line--soft">${renderBeni(BRIEF_COPY.heroLines[2])}</span>
             </h1>
+          </div>
 
-            <p class="cl-hero__lead">${escapeHtml(BRIEF_COPY.heroSub)}</p>
+          <div class="cl-hero__subgrid">
+            <p class="cl-hero__lead">${formatRichCopy(BRIEF_COPY.heroSub, BOLD_PHRASES.heroSub)}</p>
 
             <div class="cl-hero__ctas">
               <a href="#contacto" class="cl-btn cl-btn--magenta cl-btn--lg">
@@ -196,43 +203,6 @@ function renderTemplate() {
                 Ver trabajos ↓
               </a>
             </div>
-          </div>
-
-          <div class="cl-hero__mosaic" aria-label="Producciones reales de Sandos">
-            <figure class="cl-mosaic-card cl-mosaic-card--tall">
-              <img
-                src="/assets/ig/post-02-founders.jpg"
-                alt="Equipo fundador de Sandos Agency en estudio"
-                width="640"
-                height="640"
-                fetchpriority="high"
-              />
-              <figcaption>
-                <span class="cl-mosaic-dot" aria-hidden="true"></span>
-                Estrategia + Producción real
-              </figcaption>
-            </figure>
-
-            <figure class="cl-mosaic-card cl-mosaic-card--top">
-              <img
-                src="/assets/ig/post-03-studio-mic.jpg"
-                alt="Grabación profesional en Estudio Sandos"
-                width="640"
-                height="640"
-                fetchpriority="high"
-              />
-              <figcaption>Estudio Sandos</figcaption>
-            </figure>
-
-            <figure class="cl-mosaic-card cl-mosaic-card--bottom">
-              <img
-                src="/assets/ig/post-01-empresa.jpg"
-                alt="Cobertura audiovisual en locación en Neuquén"
-                width="640"
-                height="640"
-              />
-              <figcaption>Coberturas &amp; Campo · NQN + BUE</figcaption>
-            </figure>
           </div>
         </div>
 
@@ -274,13 +244,13 @@ function renderTemplate() {
 
               <div class="cl-prose">
                 <p class="cl-prose__lead">${escapeHtml(BRIEF_COPY.aboutParagraphs[0])}</p>
-                <p>${escapeHtml(BRIEF_COPY.aboutParagraphs[1])}</p>
-                <p>${escapeHtml(BRIEF_COPY.aboutParagraphs[2])}</p>
+                <p>${formatRichCopy(BRIEF_COPY.aboutParagraphs[1], BOLD_PHRASES.aboutParagraphs[1])}</p>
+                <p>${formatRichCopy(BRIEF_COPY.aboutParagraphs[2], BOLD_PHRASES.aboutParagraphs[2])}</p>
               </div>
 
               <div class="cl-history-card">
                 <span class="cl-kicker">NUESTRA HISTORIA · DESDE ${BRAND.foundedYear}</span>
-                <p>${escapeHtml(BRIEF_COPY.historyParagraphs[0])} ${escapeHtml(BRIEF_COPY.historyParagraphs[1])}</p>
+                <p>${formatRichCopy(BRIEF_COPY.historyParagraphs[0], BOLD_PHRASES.historyParagraphs[0])} ${formatRichCopy(BRIEF_COPY.historyParagraphs[1], BOLD_PHRASES.historyParagraphs[1])}</p>
                 <p><strong>${escapeHtml(BRIEF_COPY.historyParagraphs[2])}</strong></p>
               </div>
             </div>
@@ -333,11 +303,11 @@ function renderTemplate() {
 
           <div class="cl-services-grid">
             ${CORE_SERVICES.map(
-              (srv) => `
+              (srv, idx) => `
               <article class="cl-service-item">
                 <span class="cl-service-item__num">${escapeHtml(srv.num)}</span>
                 <h3>${escapeHtml(srv.title)}</h3>
-                <p>${escapeHtml(srv.desc)}</p>
+                <p>${formatRichCopy(srv.desc, BOLD_PHRASES.coreServiceDesc[idx] || [])}</p>
               </article>
             `,
             ).join('')}
@@ -352,11 +322,11 @@ function renderTemplate() {
 
             <div class="cl-comp-grid">
               ${COMPLEMENTARY_SERVICES.map(
-                (comp) => `
+                (comp, idx) => `
                 <article class="cl-comp-card cl-comp-card--${comp.theme}">
                   <span class="cl-comp-card__eyebrow">${escapeHtml(comp.eyebrow)}</span>
                   <h4>${renderBeni(comp.title.toUpperCase())}</h4>
-                  <p>${escapeHtml(comp.desc)}</p>
+                  <p>${formatRichCopy(comp.desc, BOLD_PHRASES.compServiceDesc[idx] || [])}</p>
                 </article>
               `,
               ).join('')}
@@ -368,7 +338,7 @@ function renderTemplate() {
             <div class="cl-coverage-strip__copy">
               <span class="cl-pill cl-pill--yellow">COBERTURA GEOGRÁFICA</span>
               <h3>${renderBeni(BRIEF_COPY.coverageHeadline.toUpperCase())}</h3>
-              <p>${escapeHtml(BRIEF_COPY.coverageBody)}</p>
+              <p>${formatRichCopy(BRIEF_COPY.coverageBody, BOLD_PHRASES.coverageBody)}</p>
             </div>
             <a href="#contacto" class="cl-btn cl-btn--yellow">Coordinar producción →</a>
           </div>
@@ -388,8 +358,8 @@ function renderTemplate() {
             </div>
             <div class="cl-diff-copy">
               <p class="cl-diff-copy__lead">${escapeHtml(BRIEF_COPY.differentialCopy[0])}</p>
-              <p>${escapeHtml(BRIEF_COPY.differentialCopy[1])}</p>
-              <p>${escapeHtml(BRIEF_COPY.differentialCopy[2])}</p>
+              <p>${formatRichCopy(BRIEF_COPY.differentialCopy[1], BOLD_PHRASES.differentialCopy[1])}</p>
+              <p>${formatRichCopy(BRIEF_COPY.differentialCopy[2], BOLD_PHRASES.differentialCopy[2])}</p>
             </div>
           </div>
 
@@ -407,11 +377,11 @@ function renderTemplate() {
             <div class="cl-studio-showcase__copy">
               <span class="cl-pill cl-pill--yellow">${escapeHtml(BRIEF_COPY.studio.eyebrow)}</span>
               <h3 class="cl-studio-showcase__title">${renderBeni(BRIEF_COPY.studio.title.toUpperCase())}</h3>
-              <p class="cl-studio-showcase__desc">${escapeHtml(BRIEF_COPY.studio.desc)}</p>
+              <p class="cl-studio-showcase__desc">${formatRichCopy(BRIEF_COPY.studio.desc, BOLD_PHRASES.studioDesc)}</p>
 
               <div class="cl-studio-callout">
                 <strong>${renderBeni(BRIEF_COPY.studio.tagline.toUpperCase())}</strong>
-                <p>${escapeHtml(BRIEF_COPY.studio.note)}</p>
+                <p>${formatRichCopy(BRIEF_COPY.studio.note, BOLD_PHRASES.studioNote)}</p>
               </div>
 
               <div class="cl-chip-cloud">
@@ -462,11 +432,11 @@ function renderTemplate() {
 
           <ol class="cl-method-grid">
             ${PROCESS_CARDS.map(
-              (step) => `
+              (step, idx) => `
               <li class="cl-method-card">
                 <span class="cl-method-card__num">${escapeHtml(step.num)}</span>
                 <h3>${renderBeni(step.title)}</h3>
-                <p>${escapeHtml(step.desc)}</p>
+                <p>${formatRichCopy(step.desc, BOLD_PHRASES.processDesc[idx] || [])}</p>
               </li>
             `,
             ).join('')}
@@ -519,7 +489,7 @@ function renderTemplate() {
           <div class="cl-sectors-box">
             <div class="cl-sectors-box__head">
               <span class="cl-kicker">SECTORES &amp; EXPERIENCIA</span>
-              <p>${escapeHtml(BRIEF_COPY.sectorsNote)}</p>
+              <p>${formatRichCopy(BRIEF_COPY.sectorsNote, BOLD_PHRASES.sectorsNote)}</p>
             </div>
             <ul class="cl-sectors-list">
               ${BRIEF_COPY.sectors
@@ -550,7 +520,7 @@ function renderTemplate() {
                   <span class="cl-faq-item__icon" aria-hidden="true">+</span>
                 </summary>
                 <div class="cl-faq-item__body">
-                  <p>${escapeHtml(item.a)}</p>
+                  <p>${formatRichCopy(item.a, BOLD_PHRASES.faqAnswer[idx] || [])}</p>
                 </div>
               </details>
             `,
@@ -568,7 +538,7 @@ function renderTemplate() {
               <span>${renderBeni(BRIEF_COPY.finalCtaTitle[0].toUpperCase())}</span>
               <span class="cl-contact__highlight">${renderBeni(BRIEF_COPY.finalCtaTitle[1].toUpperCase())}</span>
             </h2>
-            <p class="cl-contact__sub">${escapeHtml(BRIEF_COPY.finalCtaSub)}</p>
+            <p class="cl-contact__sub">${formatRichCopy(BRIEF_COPY.finalCtaSub, BOLD_PHRASES.finalCtaSub)}</p>
 
             <div class="cl-contact__direct">
               <a

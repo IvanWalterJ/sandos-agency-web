@@ -570,3 +570,94 @@ export const FAQ_ITEMS = [
     a: 'Sí. Además del acompañamiento mensual integral, podemos trabajar campañas puntuales, jornadas de estudio, producciones aéreas con drone, diseño gráfico o desarrollo de landing pages y sitios web.',
   },
 ];
+
+export const BOLD_PHRASES = {
+  heroSub: ['marketing, contenido y producción audiovisual', 'quieren comunicar mejor'],
+  positioningBody: ['comunicación de una marca de punta a punta'],
+  aboutParagraphs: [
+    ['profesionalizar su comunicación', 'estrategia detrás'],
+    ['estar en redes no alcanza', 'qué objetivo busca con cada pieza'],
+    ['estrategia, creatividad y producción', 'contenido real'],
+  ],
+  historyParagraphs: [
+    ['producción audiovisual, la creatividad y el mundo digital'],
+    ['estrategia, un objetivo y una comunicación capaz de sostenerse en el tiempo'],
+  ],
+  differentialCopy: [
+    ['No nos limitamos a administrar redes'],
+    ['desde una idea hasta la pieza terminada'],
+    ['comunicación coherente'],
+  ],
+  studioDesc: ['estudio propio', 'imagen, iluminación y sonido'],
+  studioNote: ['múltiples piezas', 'durante semanas'],
+  coverageBody: ['Neuquén', 'Buenos Aires'],
+  sectorsNote: ['la realidad, el público y los objetivos de la marca'],
+  finalCtaSub: ['trabajar juntos'],
+  teamCopy: [
+    ['profesionalizar su comunicación', 'estrategia detrás'],
+    ['imagen, iluminación y sonido controlados'],
+    ['estrategia, objetivo y una comunicación capaz de sostenerse en el tiempo'],
+  ],
+  expertiseSummary: [
+    ['objetivos, posicionamiento, mensajes'],
+    ['Estudio Sandos o locación'],
+    ['aumentar visibilidad, captar demanda activa'],
+    ['producciones aéreas, piezas gráficas y sitios'],
+  ],
+  processDesc: [
+    ['su negocio, sus objetivos'],
+    ['estrategia, calendario, campañas'],
+    ['videos, fotografías, entrevistas'],
+    ['lenguaje propio de la marca'],
+    ['comunicación cotidiana'],
+    ['Meta Ads, Google'],
+  ],
+  whyDesc: [
+    ['con un porqué claro'],
+    ['Una grabación, múltiples contenidos'],
+    ['ecosistema coherente'],
+    ['Neuquén y Buenos Aires'],
+  ],
+  coreServiceDesc: [
+    ['objetivos, posicionamiento, mensajes'],
+    ['ideas, guiones y organización'],
+    ['reels, fotografía, entrevistas'],
+    ['Edición, ritmo, subtítulos'],
+    ['perfiles, copies, publicación'],
+    ['visibilidad, consultas y oportunidades'],
+    ['visibilidad e información comercial'],
+    ['captar demanda activa'],
+  ],
+  compServiceDesc: [
+    ['producciones aéreas profesionales'],
+    ['identidad visual de cada marca'],
+    ['explicar sus servicios y generar oportunidades'],
+  ],
+  faqAnswer: [
+    ['No aplicamos la misma fórmula a todos'],
+    ['estrategia, planificación, creación de contenido'],
+    ['una sola grabación', 'múltiples piezas'],
+    ['base en Neuquén', 'proyectos y producciones en Buenos Aires'],
+    ['campañas puntuales, jornadas de estudio'],
+  ],
+};
+
+function escapeHtmlBasic(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function formatRichCopy(text, phrases = []) {
+  let html = escapeHtmlBasic(text);
+  for (const phrase of phrases) {
+    const escaped = escapeHtmlBasic(phrase);
+    if (escaped && html.includes(escaped)) {
+      html = html.replace(escaped, `<strong>${escaped}</strong>`);
+    }
+  }
+  return html;
+}

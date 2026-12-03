@@ -1,0 +1,417 @@
+/* Local Vite dev-only brand font preview (never included in production dist/) */
+@font-face {
+  font-family: 'Agrandir';
+  src: url('/__brand-fonts/Agrandir-GrandHeavy.otf') format('opentype');
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aeonik';
+  src: url('/__brand-fonts/AeonikTRIAL-Regular.otf') format('opentype');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aeonik';
+  src: url('/__brand-fonts/AeonikTRIAL-Bold.otf') format('opentype');
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Vite injects base stylesheets via JS after this link in dev, so overrides use html:root body. */
+html:root {
+  --font-display: var(--font-sans);
+  --font-hero: 'Agrandir', var(--font-sans);
+  --font-sans: 'Aeonik', 'Clash Grotesk', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* =====================================================
+   INTERACTIVE LANDING (index.html)
+   Agrandir restricted to hero headings; Aeonik Bold for all non-hero headings.
+   ===================================================== */
+
+/* Hero & opening curtain (Agrandir) */
+html:root body .o-introGate_lines {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2.7vw, 2.45rem);
+  line-height: 1.06;
+  letter-spacing: 0.005em;
+  gap: 0.65rem;
+}
+
+html:root body .a-displayStack {
+  gap: 0.14em;
+}
+
+html:root body .a-displayLine {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3.4vw, 3.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+html:root body .o-homeHero_bottom .a-displayLine {
+  font-family: var(--font-hero);
+  font-weight: 900;
+  font-size: clamp(1.3rem, 3.05vw, 2.85rem);
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+/* Floating case widget */
+html:root body .m-featuredProject_content strong {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+/* Split menu & WhatsApp popin */
+html:root body .m-menu_links {
+  gap: 0.45rem;
+}
+
+html:root body .m-menu_links a {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 3.2vw, 2.95rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+html:root body .m-menu_panel--right h2 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.2vw, 2.05rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+html:root body .m-whatsappPopin_card h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+}
+
+/* Agency reel & About / Team */
+html:root body .o-homeAgency_left,
+html:root body .o-homeAgency_right {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.1vw, 2.95rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+html:root body .o-homeTeam .a-displayLine {
+  font-size: clamp(1.7rem, 2.75vw, 2.6rem);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+}
+
+/* Projects train */
+html:root body .o-homeProjects_left .a-displayLine {
+  font-size: clamp(1.7rem, 3vw, 2.85rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+html:root body .story-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+html:root body .story-title--small {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+html:root body .more-card-inner h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+}
+
+/* Manifesto overlay */
+html:root body .manifest-word {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 5.5vw, 5.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+html:root body .manifest-word--highlight {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7.6vw, 7rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+
+/* Expertises */
+html:root body .o-homeExpertises_left .a-displayLine {
+  font-size: clamp(1.65rem, 2.75vw, 2.6rem);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+}
+
+html:root body .expertise-row-btn {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 1.95vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Process */
+html:root body .o-homeProcess_left .a-displayLine {
+  font-size: clamp(1.7rem, 2.8vw, 2.65rem);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+}
+
+html:root body .process-card h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.4vw, 2.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+html:root body .process-card_num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(4.2rem, 8vw, 7rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+/* Why */
+html:root body .o-homeWhy_bgTitle {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 7.8vw, 6.8rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+
+html:root body .why-card h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+/* FAQ, Footer card & Dialogs */
+html:root body .o-homeFaq_left .a-displayLine {
+  font-size: clamp(1.75rem, 3vw, 2.85rem);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+}
+
+html:root body .o-footer_quizCard h2 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+html:root body .foudre-dialog-title,
+html:root body .quiz-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1040px) {
+  html:root body .o-homeProjects_left .a-displayLine {
+    font-size: clamp(1.45rem, 5.2vw, 2.1rem);
+    line-height: 1.05;
+  }
+
+  html:root body .o-homeExpertises_left .a-displayLine {
+    font-size: clamp(1.35rem, 4.8vw, 2rem);
+    line-height: 1.05;
+    display: block;
+    margin-right: 0;
+  }
+
+  html:root body .expertise-row-btn {
+    font-size: clamp(1.1rem, 4.2vw, 1.5rem);
+    line-height: 1.12;
+  }
+
+  html:root body .m-menu_links a {
+    font-size: clamp(1.6rem, 6vw, 2.5rem);
+  }
+}
+
+@media (max-width: 1040px) and (max-height: 740px) {
+  html:root body .o-homeExpertises_left .a-displayLine {
+    font-size: clamp(1.25rem, 4.4vw, 1.8rem);
+  }
+}
+
+/* =====================================================
+   CLASSIC EDITORIAL LANDING (clasica.html)
+   Agrandir restricted to hero heading; Aeonik Bold for all non-hero headings.
+   ===================================================== */
+
+/* Classic Hero (Agrandir) */
+html:root body .cl-hero__title {
+  font-family: var(--font-hero);
+  font-weight: 900;
+  font-size: clamp(1.55rem, 3.3vw, 3.2rem);
+  line-height: 1.16;
+  gap: 0.16em;
+  letter-spacing: -0.01em;
+}
+
+/* Non-hero Classic Headings & Display Numbers (Aeonik Bold) */
+html:root body .cl-brand__text strong {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+
+html:root body .cl-journey-num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+}
+
+html:root body .cl-display-h2 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.2vw, 2.95rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+html:root body .cl-stat-tile__big {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.35rem, 3.5vw, 3.35rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+html:root body .cl-service-item__num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.05;
+}
+
+html:root body .cl-sub-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.1vw, 1.95rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+html:root body .cl-comp-card h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+html:root body .cl-coverage-strip__copy h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 1.95vw, 1.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+html:root body .cl-studio-showcase__title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.7vw, 2.45rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+html:root body .cl-studio-callout > strong {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+html:root body .cl-method-card__num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+}
+
+html:root body .cl-method-card h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+html:root body .cl-method-closing p {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2vw, 1.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+html:root body .cl-work-card__body h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+html:root body .cl-footer__brand strong {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.03em;
+}
+
+html:root body .cl-dialog__title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.3vw, 2.05rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}

@@ -31,7 +31,7 @@
   --sandos-bubblegum: #f29ebd;
   --sandos-obsidian: #0d0c12;
   --sandos-obsidian-soft: #181620;
-  --sandos-yellow: #f9c11c;
+  --sandos-yellow: #fdc415;
   --sandos-muted: #524c59;
   --sandos-border: rgba(13, 12, 18, 0.11);
 
@@ -66,12 +66,16 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--sandos-obsidian);
   background: var(--sandos-chalk);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+strong {
+  font-weight: 700;
 }
 
 img {
@@ -92,6 +96,10 @@ input {
 
 button {
   cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 :focus-visible {
@@ -232,14 +240,15 @@ button {
   font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(3rem, 6.2vw, 5.4rem);
-  line-height: 0.86;
-  letter-spacing: 0.005em;
+  line-height: 0.94;
+  letter-spacing: 0.008em;
   text-transform: uppercase;
   color: var(--sandos-obsidian);
 }
 
-.cl-display-h2 span {
+.cl-display-h2 > span:not(.b-acc):not(.b-tilde):not(.b-inv-q):not(.b-deg) {
   display: block;
+  margin-top: 0.06em;
 }
 
 .cl-display-h2--light {
@@ -268,6 +277,7 @@ button {
 .cl-section-intro {
   margin: 0;
   font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 700;
   line-height: 1.5;
   color: var(--sandos-muted);
   max-width: 48ch;
@@ -580,38 +590,50 @@ button {
    01. HERO
    ===================================================== */
 .cl-hero {
-  padding-top: clamp(32px, 4.5vw, 56px);
+  min-height: calc(100svh - 74px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background: var(--sandos-chalk);
 }
 
 .cl-hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(28px, 4vw, 52px);
-  align-items: center;
-  padding-bottom: clamp(44px, 5vw, 72px);
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(36px, 4.8vw, 60px);
+  padding-block: clamp(56px, 8vh, 108px) clamp(48px, 7vh, 88px);
+}
+
+.cl-hero__head {
+  min-width: 0;
 }
 
 .cl-eyebrow-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 12px 16px;
+  margin-bottom: clamp(24px, 3vw, 38px);
 }
 
 .cl-eyebrow-note {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--sandos-muted);
 }
 
 .cl-hero__title {
-  margin: 0 0 22px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.09em;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(3.3rem, 6.5vw, 5.9rem);
-  line-height: 0.86;
+  font-size: clamp(3.3rem, 7vw, 6.5rem);
+  line-height: 0.94;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
@@ -631,85 +653,35 @@ button {
   color: var(--sandos-magenta-deep);
 }
 
+.cl-hero__subgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px 48px;
+  align-items: center;
+  padding-top: clamp(26px, 3.4vw, 42px);
+  border-top: 1px solid var(--sandos-border);
+}
+
 .cl-hero__lead {
-  margin: 0 0 28px;
-  font-size: clamp(17px, 1.4vw, 20px);
-  line-height: 1.5;
+  margin: 0;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.58;
   color: var(--sandos-muted);
-  max-width: 52ch;
+  max-width: 54ch;
 }
 
 .cl-hero__ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-/* Hero Bento Visual Mosaic */
-.cl-hero__mosaic {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  grid-template-rows: 220px 220px;
-  gap: 14px;
-}
-
-.cl-mosaic-card {
-  margin: 0;
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--sandos-obsidian);
-  box-shadow: 0 18px 40px rgba(13, 12, 18, 0.11);
-}
-
-.cl-mosaic-card--tall {
-  grid-row: 1 / 3;
-}
-
-.cl-mosaic-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  transition: transform 0.5s ease;
-}
-
-.cl-mosaic-card:hover img {
-  transform: scale(1.04);
-}
-
-.cl-mosaic-card figcaption {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  width: fit-content;
-  max-width: calc(100% - 24px);
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(13, 12, 18, 0.78);
-  backdrop-filter: blur(8px);
-  color: var(--sandos-chalk);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.cl-mosaic-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--sandos-yellow);
-  flex-shrink: 0;
+  justify-content: flex-end;
 }
 
 /* Journey Strip */
 .cl-journey-band {
   background: var(--sandos-obsidian);
   color: var(--sandos-chalk);
-  padding-block: 18px;
+  padding-block: 22px;
 }
 
 .cl-journey-list {
@@ -773,7 +745,7 @@ button {
 
 .cl-prose__lead {
   font-size: 19px !important;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--sandos-obsidian) !important;
 }
 
@@ -1008,7 +980,7 @@ button {
 
 .cl-diff-copy__lead {
   font-size: 18.5px !important;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--sandos-chalk) !important;
 }
 
@@ -1066,13 +1038,13 @@ button {
   border: 1px solid rgba(249, 193, 28, 0.4);
 }
 
-.cl-studio-callout strong {
+.cl-studio-callout > strong {
   display: block;
   font-family: var(--font-display);
   font-size: 28px;
-  line-height: 0.92;
+  line-height: 0.94;
   color: var(--sandos-yellow);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .cl-studio-callout p {
@@ -1250,13 +1222,14 @@ button {
 }
 
 .cl-work-card--wide .cl-work-card__media {
-  aspect-ratio: 16 / 8.5;
+  aspect-ratio: 16 / 9.5;
 }
 
 .cl-work-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 24%;
   transition: transform 0.45s ease;
 }
 
@@ -1755,7 +1728,7 @@ button {
 .cl-dialog__sub {
   margin: 0 0 8px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--sandos-magenta-deep);
 }
 
@@ -1790,7 +1763,7 @@ button {
    RESPONSIVE
    ===================================================== */
 @media (max-width: 1024px) {
-  .cl-hero__grid,
+  .cl-hero__subgrid,
   .cl-about__grid,
   .cl-section-head--split,
   .cl-diff-grid,
@@ -1799,6 +1772,10 @@ button {
   .cl-faq-layout,
   .cl-contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .cl-hero__ctas {
+    justify-content: flex-start;
   }
 
   .cl-services-grid {
@@ -1837,14 +1814,17 @@ button {
 }
 
 @media (max-width: 640px) {
-  .cl-hero__mosaic {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 220px 160px;
+  .cl-hero {
+    min-height: auto;
   }
 
-  .cl-mosaic-card--tall {
-    grid-row: 1;
-    grid-column: 1 / 3;
+  .cl-hero__grid {
+    padding-block: 40px 44px;
+    gap: 28px;
+  }
+
+  .cl-hero__ctas .cl-btn {
+    flex: 1 1 auto;
   }
 
   .cl-journey-list {

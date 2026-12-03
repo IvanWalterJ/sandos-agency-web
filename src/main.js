@@ -3,12 +3,14 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import {
+  BOLD_PHRASES,
   BRAND,
   BRIEF_COPY,
   buildWhatsAppBriefUrl,
   EXPERTISES,
   FAQ_ITEMS,
   FEATURED_PROJECTS,
+  formatRichCopy,
   HERO_CARDS,
   PROCESS_CARDS,
   REEL_SEQUENCE,
@@ -70,6 +72,9 @@ const BENI_ACCENT_MAP = {
 };
 
 function renderBeni(value) {
+  if (typeof __BRAND_FONT_PREVIEW__ !== 'undefined' && __BRAND_FONT_PREVIEW__) {
+    return escapeHtml(value);
+  }
   return escapeHtml(value)
     .replace(/[ÁÉÍÓÚáéíóú]/g, (ch) => `<span class="b-acc">${BENI_ACCENT_MAP[ch]}</span>`)
     .replace(/[Ññ]/g, (ch) => `<span class="b-tilde">${ch === 'Ñ' ? 'N' : 'n'}</span>`)
@@ -381,7 +386,7 @@ function renderTemplate() {
               <span class="a-displayLine a-displayLine--bubblegum">HACEMOS QUE TU MARCA SE VEA.</span>
             </h1>
             <div class="o-homeHero_subRow">
-              <p class="o-homeHero_subCopy">${escapeHtml(BRIEF_COPY.heroSub)}</p>
+              <p class="o-homeHero_subCopy">${formatRichCopy(BRIEF_COPY.heroSub, BOLD_PHRASES.heroSub)}</p>
               <button type="button" class="foudre-btn foudre-btn--magenta" data-action="open-quiz">
                 ${escapeHtml(BRIEF_COPY.heroCta)} →
               </button>
@@ -504,7 +509,7 @@ function renderTemplate() {
               <article class="team-story-beat js-team-beat ${idx === 0 ? 'is-current' : ''}" data-beat-index="${idx}">
                 <span class="team-beat-eyebrow">${escapeHtml(beat.role)}</span>
                 <p class="team-beat-lead"><strong>${escapeHtml(beat.lead)}</strong></p>
-                <p class="team-beat-copy">${escapeHtml(beat.copy)}</p>
+                <p class="team-beat-copy">${formatRichCopy(beat.copy, BOLD_PHRASES.teamCopy[idx] || [])}</p>
                 <blockquote class="team-quote">${escapeHtml(beat.quote)}</blockquote>
               </article>
             `,
@@ -738,7 +743,7 @@ function renderTemplate() {
                     </button>
                     <div class="expertise-row-tags">
                       <div class="expertise-row-tagsInner">
-                        <p class="expertise-summary">${escapeHtml(exp.summary)}</p>
+                        <p class="expertise-summary">${formatRichCopy(exp.summary, BOLD_PHRASES.expertiseSummary[idx] || [])}</p>
                         <div class="expertise-tag-cloud">
                           ${exp.tags.map((tag) => `<span class="a-tag">${escapeHtml(tag)}</span>`).join('')}
                         </div>
@@ -779,7 +784,7 @@ function renderTemplate() {
               >
                 <h3>${renderBeni(card.title)}</h3>
                 <span class="process-card_num">${card.num}</span>
-                <p>${escapeHtml(card.desc)}</p>
+                <p>${formatRichCopy(card.desc, BOLD_PHRASES.processDesc[idx] || [])}</p>
               </article>
             `,
             ).join('')}
@@ -790,7 +795,7 @@ function renderTemplate() {
               <strong>${escapeHtml(BRIEF_COPY.methodClosing)}</strong>
             </p>
             <p>
-              ${escapeHtml(BRIEF_COPY.sectorsNote)}
+              ${formatRichCopy(BRIEF_COPY.sectorsNote, BOLD_PHRASES.sectorsNote)}
             </p>
             <p class="o-homeProcess_sectors">
               <strong>Sectores:</strong> ${escapeHtml(BRIEF_COPY.sectors.join(' · '))}.
@@ -819,7 +824,7 @@ function renderTemplate() {
                   : `<div class="why-card_icon">${renderWhyIcon(card.icon)}</div>`
               }
               <h3>${renderBeni(card.title)}</h3>
-              <p>${escapeHtml(card.desc)}</p>
+              <p>${formatRichCopy(card.desc, BOLD_PHRASES.whyDesc[idx] || [])}</p>
             </article>
           `,
           ).join('')}
@@ -853,7 +858,7 @@ function renderTemplate() {
                   <span class="faq-toggle-circle" aria-hidden="true"></span>
                 </summary>
                 <div class="faq-answer">
-                  <p>${escapeHtml(item.a)}</p>
+                  <p>${formatRichCopy(item.a, BOLD_PHRASES.faqAnswer[idx] || [])}</p>
                 </div>
               </details>
             `,
@@ -880,7 +885,7 @@ function renderTemplate() {
           <span class="o-footer_quizEyebrow">Contacto · Neuquén + Buenos Aires</span>
           <h2>${renderBeni('TU MARCA YA TIENE ALGO PARA CONTAR.')}</h2>
           <p>
-            Hagamos que valga la pena escucharlo. Contanos sobre tu proyecto y veamos cómo podemos trabajar juntos.
+            ${formatRichCopy('Hagamos que valga la pena escucharlo. Contanos sobre tu proyecto y veamos cómo podemos trabajar juntos.', BOLD_PHRASES.finalCtaSub)}
           </p>
           <button
             type="button"
