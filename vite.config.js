@@ -112,7 +112,7 @@ function brandFontPreviewPlugin() {
     },
     transformIndexHtml(html, ctx) {
       if (!hasPreviewArchives()) return html;
-      if (ctx?.path?.includes('nueva')) return html;
+      if (ctx?.path?.includes('nueva') || ctx?.path?.includes('clasica')) return html;
       return html.replace(
         '</head>',
         '    <link rel="stylesheet" href="/src/brand-preview.css" />\n  </head>',

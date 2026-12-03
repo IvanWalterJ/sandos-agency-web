@@ -1,838 +1,1244 @@
 import './style.css';
 import {
-  BOLD_PHRASES,
   BRAND,
   BRIEF_COPY,
-  buildWhatsAppBriefUrl,
-  COMPLEMENTARY_SERVICES,
   CONTACT_CITIES,
   CONTACT_NEEDS,
-  CORE_SERVICES,
   FAQ_ITEMS,
-  FEATURED_PROJECTS,
-  formatRichCopy,
-  NAV_ITEMS,
-  PROCESS_CARDS,
+  buildWhatsAppBriefUrl,
 } from '../data/sandosData.js';
 import {
-  SANDOS_WORDMARK_PATHS,
-  SANDOS_WORDMARK_VIEWBOX,
-} from '../data/sandosBrandVectors.js';
+  CASE_STUDIES,
+  CLIENT_LOGOS,
+  ECOSYSTEM_CARDS,
+  HERO_BG_ROW_BOTTOM,
+  HERO_BG_ROW_TOP,
+  HERO_REELS,
+  MISSION_DATA,
+  PROCESS_STEPS,
+  QUOTE_MID,
+  QUOTE_TOP,
+  RK_NAV,
+  SHOWCASE_REELS,
+  SOCIAL_ICONS,
+  TESTIMONIALS,
+} from './data.js';
 
-const state = {
-  mobileMenuOpen: false,
-  activeFilter: 'Todos',
-  activeCaseId: null,
-  activeStoryIndex: 0,
-  lastBuiltWaUrl: '',
+const ICONS = {
+  verified: `<svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.6 3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  chevronDown: `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  chevronLeft: `<svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 5.5L8 10L12.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  chevronRight: `<svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 5.5L12 10L7.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  heart: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+  comment: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>`,
+  share: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12l-7-7v4C7 10 4 15 3 20c2.5-3.5 6-5.1 11-5.1V19l7-7z"/></svg>`,
+  trendUp: `<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 12.5L10 7.5L15 12.5M5 17L10 12L15 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  phone: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  folder: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  play: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`,
+  checkDouble: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  checkLarge: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  menu: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  close: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  clock: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  pin: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg>`,
+  video: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M16 10l5-3v10l-5-3v-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  home: `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>`,
+  search: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  inbox: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 13h5l2 2h4l2-2h5" stroke="currentColor" stroke-width="2"/></svg>`,
+  user: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M5 20c1.4-3.4 4.2-5 7-5s5.6 1.6 7 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  music: `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>`,
 };
 
-const appEl = document.getElementById('app');
-const caseDialog = document.getElementById('classic-case-dialog');
-
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-const BENI_ACCENT_MAP = {
-  Á: 'A',
-  É: 'E',
-  Í: 'I',
-  Ó: 'O',
-  Ú: 'U',
-  á: 'a',
-  é: 'e',
-  í: 'i',
-  ó: 'o',
-  ú: 'u',
-};
-
-function renderBeni(value) {
-  if (typeof __BRAND_FONT_PREVIEW__ !== 'undefined' && __BRAND_FONT_PREVIEW__) {
-    return escapeHtml(value);
-  }
-  return escapeHtml(value)
-    .replace(/[ÁÉÍÓÚáéíóú]/g, (ch) => `<span class="b-acc">${BENI_ACCENT_MAP[ch]}</span>`)
-    .replace(/[Ññ]/g, (ch) => `<span class="b-tilde">${ch === 'Ñ' ? 'N' : 'n'}</span>`)
-    .replace(/¿/g, '<span class="b-inv-q" aria-hidden="true">?</span>')
-    .replace(/°/g, '<span class="b-deg" aria-hidden="true"></span><span class="visually-hidden">°</span>');
-}
-
-function renderWordmarkSvg(className) {
+function renderPhoneMockup(reel, idPrefix) {
   return `
-    <svg class="${className}" viewBox="${SANDOS_WORDMARK_VIEWBOX}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      ${SANDOS_WORDMARK_PATHS.map(
-        (item) => `<path d="${item.d}" fill="currentColor" fill-rule="evenodd" />`,
-      ).join('')}
-    </svg>
+    <div class="rk-iphone" data-phone-id="${idPrefix}">
+      <div class="rk-iphone-screen">
+        <div class="rk-iphone-island" aria-hidden="true"></div>
+        <div class="rk-iphone-media">
+          <img id="${idPrefix}-img" src="${reel.image}" alt="${reel.client} — Reel producido por Sandos" />
+        </div>
+        <div class="rk-iphone-scrim" aria-hidden="true"></div>
+        <div class="rk-iphone-top">
+          <span>Siguiendo</span>
+          <span>|</span>
+          <strong>Para vos</strong>
+        </div>
+        <div class="rk-iphone-rail">
+          <div class="rk-rail-avatar">
+            <img id="${idPrefix}-avatar" src="${reel.avatar || '/assets/ig/avatar.jpg'}" alt="${reel.client}" />
+          </div>
+          <div class="rk-rail-stat">
+            ${ICONS.heart}
+            <span id="${idPrefix}-likes">${reel.likes}</span>
+          </div>
+          <div class="rk-rail-stat">
+            ${ICONS.comment}
+            <span id="${idPrefix}-comments">${reel.comments}</span>
+          </div>
+          <div class="rk-rail-stat">
+            ${ICONS.share}
+            <span id="${idPrefix}-shares">${reel.shares}</span>
+          </div>
+        </div>
+        <div class="rk-iphone-bottom">
+          <div class="rk-reel-client-pill" id="${idPrefix}-client">${reel.client}</div>
+          <p class="rk-reel-handle" id="${idPrefix}-handle">${reel.handle}</p>
+          <p class="rk-reel-caption" id="${idPrefix}-caption">${reel.caption}</p>
+          <div class="rk-reel-audio">
+            ${ICONS.music}
+            <span id="${idPrefix}-audio">${reel.audio}</span>
+          </div>
+        </div>
+        <div class="rk-iphone-tabbar" aria-hidden="true">
+          ${ICONS.home}
+          ${ICONS.search}
+          <span class="rk-tab-plus">+</span>
+          ${ICONS.inbox}
+          ${ICONS.user}
+        </div>
+      </div>
+    </div>
   `;
 }
 
-const PORTFOLIO_FILTERS = ['Todos', 'Producción', 'Estudio', 'Estrategia', 'Campañas'];
-
-function renderPortfolioCards() {
-  const items =
-    state.activeFilter === 'Todos'
-      ? FEATURED_PROJECTS
-      : FEATURED_PROJECTS.filter((p) => p.category === state.activeFilter);
-
-  return items
-    .map(
-      (proj, index) => `
-      <article class="cl-work-card ${index === 0 && state.activeFilter === 'Todos' ? 'cl-work-card--wide' : ''}">
-        <button
-          type="button"
-          class="cl-work-card__trigger"
-          data-action="open-case"
-          data-case-id="${escapeHtml(proj.id)}"
-          aria-label="Ver detalle del proyecto ${escapeHtml(proj.title)}"
-        >
-          <figure class="cl-work-card__media">
-            <img
-              src="${proj.image}"
-              alt="${escapeHtml(proj.subtitle)}"
-              width="640"
-              height="640"
-              loading="lazy"
-            />
-            <span class="cl-work-card__badge">${escapeHtml(proj.categoryLabel)}</span>
-            <span class="cl-work-card__open" aria-hidden="true">Ver caso ↗</span>
-          </figure>
-          <div class="cl-work-card__body">
-            <h3>${renderBeni(proj.title)}</h3>
-            <p>${escapeHtml(proj.subtitle)}</p>
-            <div class="cl-work-card__tags">
-              ${proj.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}
-            </div>
-          </div>
-        </button>
-      </article>
-    `,
-    )
-    .join('');
+function renderBgThumbRow(items, direction) {
+  const doubled = [...items, ...items];
+  return `
+    <div class="rk-bg-track rk-bg-track--${direction}" aria-hidden="true">
+      ${doubled
+        .map(
+          (item) => `
+        <div class="rk-bg-thumb">
+          <img src="${item.image}" alt="" loading="lazy" />
+        </div>
+      `,
+        )
+        .join('')}
+    </div>
+  `;
 }
 
-function renderTemplate() {
+function renderProcessCard(step, index) {
+  const num = index + 1;
+  let visualHtml = '';
+  let iconSvg = ICONS.phone;
+
+  if (step.type === 'discovery') {
+    iconSvg = ICONS.phone;
+    visualHtml = `
+      <div class="rk-proc-photo-frame">
+        <img class="rk-proc-photo" src="${step.image}" alt="Equipo Sandos en reunión de diagnóstico" loading="lazy" />
+        <div class="rk-call-badge rk-call-badge--tl" title="Google Meet">
+          <img src="${SOCIAL_ICONS.meet}" alt="Google Meet" />
+        </div>
+        <div class="rk-call-badge rk-call-badge--br" title="Zoom">
+          <img src="${SOCIAL_ICONS.zoom}" alt="Zoom" />
+        </div>
+      </div>
+    `;
+  } else if (step.type === 'footage') {
+    iconSvg = ICONS.folder;
+    visualHtml = `
+      <div class="rk-folder-stage" aria-hidden="true">
+        <div class="rk-folder-back"></div>
+        <div class="rk-folder-icons">
+          <div class="rk-folder-icon rk-folder-icon--ig">
+            <img src="${SOCIAL_ICONS.instagram}" alt="" />
+          </div>
+          <div class="rk-folder-icon rk-folder-icon--tt">
+            <img src="${SOCIAL_ICONS.tiktok}" alt="" />
+          </div>
+          <div class="rk-folder-icon rk-folder-icon--yt">
+            <img src="${SOCIAL_ICONS.youtube}" alt="" />
+          </div>
+        </div>
+        <div class="rk-folder-front"></div>
+      </div>
+    `;
+  } else if (step.type === 'shorts') {
+    iconSvg = ICONS.play;
+    visualHtml = `
+      <div class="rk-fan-stage" aria-hidden="true">
+        <div class="rk-mini-phone rk-mini-phone--1">
+          <img src="${step.phones[0]}" alt="" loading="lazy" />
+        </div>
+        <div class="rk-mini-phone rk-mini-phone--2">
+          <img src="${step.phones[1]}" alt="" loading="lazy" />
+        </div>
+        <div class="rk-mini-phone rk-mini-phone--3">
+          <img src="${step.phones[2]}" alt="" loading="lazy" />
+        </div>
+        <span class="rk-mini-chip rk-mini-chip--l">Reels 9:16</span>
+        <span class="rk-mini-chip rk-mini-chip--r">Estudio 4K</span>
+      </div>
+    `;
+  } else {
+    iconSvg = ICONS.checkDouble;
+    visualHtml = `
+      <div class="rk-approve-stage" aria-hidden="true">
+        <div class="rk-approve-seal">${ICONS.checkLarge}</div>
+        <div class="rk-approve-pills">
+          <span class="rk-approve-pill">Meta Ads</span>
+          <span class="rk-approve-pill">Google Ads</span>
+        </div>
+      </div>
+    `;
+  }
+
   return `
-    <!-- STICKY EDITORIAL HEADER -->
-    <header class="cl-header">
-      <div class="cl-container cl-header__inner">
-        <a href="#inicio" class="cl-brand" aria-label="Sandos — Inicio">
-          <img src="${BRAND.logoS2}" alt="" width="34" height="39" class="cl-brand__mark" />
-          <span class="cl-brand__text">
-            <strong>SANDOS</strong>
-            <small>NQN + BUE</small>
+    <article class="rk-proc-card rk-proc-card--${num} rk-reveal">
+      <div class="rk-proc-visual">${visualHtml}</div>
+      <div class="rk-proc-foot">
+        <div class="rk-proc-title-row">
+          <span class="rk-proc-icon">${iconSvg}</span>
+          <h3 class="rk-proc-title">${step.title}</h3>
+        </div>
+        <p class="rk-proc-sub">${step.subtitle}</p>
+      </div>
+    </article>
+  `;
+}
+
+function renderQuoteBand(quote) {
+  return `
+    <section class="rk-quote-band rk-reveal">
+      <div class="rk-container">
+        <div class="rk-quote-brand">${quote.brand}</div>
+        <blockquote class="rk-quote-text">${quote.quote}</blockquote>
+        <div class="rk-author-pill">
+          <img src="${quote.avatar}" alt="${quote.author}" loading="lazy" />
+          <div>
+            <div class="rk-author-name">
+              <span>${quote.author}</span>
+              <span class="rk-verified" title="Cliente verificado">${ICONS.verified}</span>
+            </div>
+            <div class="rk-author-role">${quote.role}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderApp() {
+  const logosDoubled = [...CLIENT_LOGOS, ...CLIENT_LOGOS, ...CLIENT_LOGOS];
+  const initialShowcaseIdx = 2;
+  const initialShowcaseReel = SHOWCASE_REELS[initialShowcaseIdx];
+
+  return `
+    <!-- STICKY HEADER -->
+    <header class="rk-header">
+      <div class="rk-header-inner">
+        <a href="#inicio" class="rk-brand" aria-label="Sandos Agency Inicio">
+          <span class="rk-brand-mark">
+            <img src="${BRAND.logoS2Magenta}" alt="S2" />
           </span>
+          <span class="rk-brand-name">Sandos</span>
         </a>
 
-        <nav class="cl-nav" aria-label="Navegación principal">
-          <ul>
-            ${NAV_ITEMS.map(
-              (item) => `<li><a href="${item.href}">${escapeHtml(item.label)}</a></li>`,
-            ).join('')}
-          </ul>
+        <nav class="rk-nav" aria-label="Navegación principal">
+          ${RK_NAV.map((item) => `<a href="${item.href}">${item.label}</a>`).join('')}
         </nav>
 
-        <div class="cl-header__actions">
-          <a href="/" class="cl-switch-pill" aria-label="Ir a la versión interactiva con scroll animado">
-            <span class="cl-switch-pill__dot" aria-hidden="true"></span>
-            Versión interactiva ↗
-          </a>
-          <a href="#contacto" class="cl-btn cl-btn--magenta cl-btn--sm">Hablemos</a>
+        <div class="rk-header-actions">
+          <a href="#contacto" class="rk-btn-primary rk-btn-sm rk-header-cta-desktop">Agendar llamada</a>
           <button
             type="button"
-            class="cl-menu-btn"
-            data-action="toggle-mobile-menu"
+            class="rk-burger"
+            id="rk-burger"
             aria-label="Abrir menú"
             aria-expanded="false"
-            aria-controls="mobile-nav-drawer"
+            aria-controls="rk-mobile-drawer"
           >
-            <span></span><span></span><span></span>
+            ${ICONS.menu}
           </button>
         </div>
       </div>
-
-      <nav id="mobile-nav-drawer" class="cl-mobile-nav" aria-label="Menú móvil" hidden>
-        <div class="cl-container cl-mobile-nav__inner">
-          <ul>
-            ${NAV_ITEMS.map(
-              (item) =>
-                `<li><a href="${item.href}" data-action="close-mobile-menu">${escapeHtml(item.label)}</a></li>`,
-            ).join('')}
-          </ul>
-          <div class="cl-mobile-nav__actions">
-            <a href="#contacto" class="cl-btn cl-btn--magenta" data-action="close-mobile-menu">
-              ${escapeHtml(BRIEF_COPY.heroCta)} →
-            </a>
-            <a href="/" class="cl-btn cl-btn--ghost">Ver versión interactiva ↗</a>
-          </div>
-        </div>
-      </nav>
     </header>
 
-    <main id="contenido">
-      <!-- 01. HERO -->
-      <section id="inicio" class="cl-hero">
-        <div class="cl-container cl-hero__grid">
-          <div class="cl-hero__head">
-            <div class="cl-eyebrow-row">
-              <span class="cl-pill cl-pill--blush">NEUQUÉN + BUENOS AIRES</span>
-              <span class="cl-eyebrow-note">Agencia creativa · Desde 2019</span>
-            </div>
+    <div class="rk-mobile-drawer" id="rk-mobile-drawer" aria-hidden="true">
+      ${RK_NAV.map((item) => `<a class="rk-drawer-link" href="${item.href}">${item.label}</a>`).join('')}
+      <a href="#contacto" class="rk-btn-primary" style="margin-top: 8px">Agendar llamada</a>
+    </div>
 
-            <h1 class="cl-hero__title">
-              <span class="cl-hero__line cl-hero__line--dark">${renderBeni(BRIEF_COPY.heroLines[0])}</span>
-              <span class="cl-hero__line cl-hero__line--magenta">${renderBeni(BRIEF_COPY.heroLines[1])}</span>
-              <span class="cl-hero__line cl-hero__line--soft">${renderBeni(BRIEF_COPY.heroLines[2])}</span>
-            </h1>
+    <main id="inicio">
+      <!-- 1. HERO + IPHONE REELS STAGE + CLIENT MARQUEE -->
+      <section class="rk-hero">
+        <div class="rk-hero-copy">
+          <div class="rk-status-pill">
+            <span class="rk-status-badge">NQN + BUE</span>
+            <span>Agenda abierta · Cupos disponibles</span>
           </div>
 
-          <div class="cl-hero__subgrid">
-            <p class="cl-hero__lead">${formatRichCopy(BRIEF_COPY.heroSub, BOLD_PHRASES.heroSub)}</p>
+          <h1 class="rk-hero-title">
+            Convertí tu <span class="rk-serif">Contenido</span><br />
+            <span class="rk-serif">Orgánico</span>
+            <span class="rk-inline-socials" aria-label="Instagram, TikTok y YouTube">
+              <span class="rk-social-orb rk-social-orb--ig">
+                <img src="${SOCIAL_ICONS.instagram}" alt="Instagram" />
+              </span>
+              <span class="rk-social-orb rk-social-orb--tt">
+                <img src="${SOCIAL_ICONS.tiktok}" alt="TikTok" />
+              </span>
+              <span class="rk-social-orb rk-social-orb--yt">
+                <img src="${SOCIAL_ICONS.youtube}" alt="YouTube" />
+              </span>
+            </span>
+            en tu mejor<br />
+            canal de <span class="rk-serif">Ventas</span>
+          </h1>
 
-            <div class="cl-hero__ctas">
-              <a href="#contacto" class="cl-btn cl-btn--magenta cl-btn--lg">
-                ${escapeHtml(BRIEF_COPY.heroCta)} →
-              </a>
-              <a href="#trabajos" class="cl-btn cl-btn--outline cl-btn--lg">
-                Ver trabajos ↓
-              </a>
+          <p class="rk-hero-sub">
+            Creamos la estrategia, producimos el contenido y hacemos que tu marca se vea. Reels,
+            estudio propio, redes sociales y publicidad digital de punta a punta.
+          </p>
+
+          <div class="rk-hero-cta">
+            <a href="#contacto" class="rk-btn-primary">Hablemos sobre tu marca</a>
+          </div>
+        </div>
+
+        <div class="rk-hero-stage" id="hero-reel-stage">
+          <div class="rk-hero-bg-rows">
+            ${renderBgThumbRow(HERO_BG_ROW_TOP, 'left')}
+            ${renderBgThumbRow(HERO_BG_ROW_BOTTOM, 'right')}
+          </div>
+
+          <div class="rk-phone-wrap">
+            ${renderPhoneMockup(HERO_REELS[0], 'hero-phone')}
+            <div class="rk-phone-controls" aria-label="Cambiar reel de muestra">
+              <button type="button" class="rk-phone-arrow" id="hero-prev" aria-label="Reel anterior">
+                ${ICONS.chevronLeft}
+              </button>
+              <div class="rk-phone-dots" id="hero-dots">
+                ${HERO_REELS.map(
+                  (r, i) => `
+                  <button
+                    type="button"
+                    class="rk-phone-dot ${i === 0 ? 'is-active' : ''}"
+                    data-hero-dot="${i}"
+                    aria-label="Ver ${r.client}"
+                  ></button>
+                `,
+                ).join('')}
+              </div>
+              <button type="button" class="rk-phone-arrow" id="hero-next" aria-label="Siguiente reel">
+                ${ICONS.chevronRight}
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- Integrated Journey Strip -->
-        <div class="cl-journey-band">
-          <div class="cl-container">
-            <ol class="cl-journey-list" aria-label="Recorrido integral de Sandos">
-              ${BRIEF_COPY.serviceJourney
+        <div class="rk-logos">
+          <p class="rk-logos-label">
+            Marcas, empresas y proyectos que impulsamos en Neuquén y Buenos Aires
+          </p>
+          <div class="rk-logos-marquee">
+            <div class="rk-logos-track">
+              ${logosDoubled
                 .map(
-                  (step, idx) => `
-                  <li>
-                    <span class="cl-journey-num">0${idx + 1}</span>
-                    <span class="cl-journey-label">${escapeHtml(step.toUpperCase())}</span>
-                  </li>
-                `,
+                  (logo) => `
+                <div class="rk-logo-word">
+                  <span class="rk-logo-main rk-logo-main--${logo.style}">${logo.name}</span>
+                  <span class="rk-logo-sub">${logo.sub}</span>
+                </div>
+              `,
                 )
                 .join('')}
-            </ol>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 02. QUIÉNES SOMOS + POSICIONAMIENTO + HISTORIA -->
-      <section id="nosotros" class="cl-section cl-section--blush">
-        <div class="cl-container">
-          <div class="cl-section-head">
-            <span class="cl-kicker">01 / QUIÉNES SOMOS</span>
-            <h2 class="cl-display-h2">
-              ${renderBeni('NO PUBLICAMOS POR PUBLICAR.')}
-              <span class="cl-accent-magenta">${renderBeni('CADA PIEZA TIENE UN PORQUÉ.')}</span>
+      <!-- 2. OUR MISSION — 3-COLUMN BENTO -->
+      <section class="rk-section" id="mision">
+        <div class="rk-container">
+          <div class="rk-section-head rk-reveal">
+            <span class="rk-eyebrow-pill">${MISSION_DATA.eyebrow}</span>
+            <h2 class="rk-h2">
+              Ayudamos a las <span class="rk-serif">marcas a crecer</span> con<br />
+              estrategia, no <span class="rk-serif">solo tendencias.</span>
             </h2>
           </div>
 
-          <div class="cl-about__grid">
-            <div class="cl-about__copy">
-              <blockquote class="cl-quote-banner">
-                <p>“${escapeHtml(BRIEF_COPY.positioningQuote)}”</p>
-              </blockquote>
-
-              <div class="cl-prose">
-                <p class="cl-prose__lead">${escapeHtml(BRIEF_COPY.aboutParagraphs[0])}</p>
-                <p>${formatRichCopy(BRIEF_COPY.aboutParagraphs[1], BOLD_PHRASES.aboutParagraphs[1])}</p>
-                <p>${formatRichCopy(BRIEF_COPY.aboutParagraphs[2], BOLD_PHRASES.aboutParagraphs[2])}</p>
+          <div class="rk-mission-grid">
+            <article class="rk-mission-dark rk-reveal">
+              <div>
+                <span class="rk-mission-dark-eyebrow">${MISSION_DATA.eyebrow}</span>
+                <h3>${MISSION_DATA.darkTitle}</h3>
+                <p>${MISSION_DATA.darkBody}</p>
               </div>
+              <div class="rk-signature-wrap">
+                <div class="rk-signature">${MISSION_DATA.signature}</div>
+                <div class="rk-signature-role">${MISSION_DATA.signatureRole}</div>
+              </div>
+            </article>
 
-              <div class="cl-history-card">
-                <span class="cl-kicker">NUESTRA HISTORIA · DESDE ${BRAND.foundedYear}</span>
-                <p>${formatRichCopy(BRIEF_COPY.historyParagraphs[0], BOLD_PHRASES.historyParagraphs[0])} ${formatRichCopy(BRIEF_COPY.historyParagraphs[1], BOLD_PHRASES.historyParagraphs[1])}</p>
-                <p><strong>${escapeHtml(BRIEF_COPY.historyParagraphs[2])}</strong></p>
+            <div class="rk-mission-photo rk-reveal">
+              <img src="${MISSION_DATA.portrait}" alt="${MISSION_DATA.portraitAlt}" loading="lazy" />
+              <div class="rk-mission-aura" aria-hidden="true"></div>
+              <div class="rk-mission-badge" title="Sandos Agency">
+                <img src="${BRAND.logoS2Magenta}" alt="Sandos S2" />
               </div>
             </div>
 
-            <div class="cl-about__visuals">
-              <figure class="cl-photo-frame cl-photo-frame--primary">
-                <img
-                  src="/assets/ig/post-12-studio-dupla.jpg"
-                  alt="Producción de entrevista en Estudio Sandos"
-                  width="640"
-                  height="640"
-                  loading="lazy"
-                />
-              </figure>
-              <div class="cl-about__subrow">
-                <figure class="cl-photo-frame cl-photo-frame--secondary">
-                  <img
-                    src="/assets/ig/post-09-minivlog.jpg"
-                    alt="Backstage de equipo Sandos en jornada de rodaje"
-                    width="640"
-                    height="640"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="cl-stat-tile">
-                  <span class="cl-stat-tile__big">${BRAND.foundedYear}</span>
-                  <span class="cl-stat-tile__label">Nacida en Neuquén. Proyectos y producciones en Neuquén y Buenos Aires.</span>
+            <div class="rk-mission-right rk-reveal">
+              <article class="rk-orbital-card">
+                <div>
+                  <h3>${MISSION_DATA.topCardTitle}</h3>
+                  <p>${MISSION_DATA.topCardBody}</p>
                 </div>
+                <div class="rk-orbital-stage" aria-hidden="true">
+                  <svg class="rk-orbital-svg" viewBox="0 0 360 180" fill="none">
+                    <path
+                      d="M 28 175 A 152 135 0 0 1 332 175"
+                      stroke="rgba(219, 60, 138, 0.32)"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                  <div class="rk-orbit-node rk-orbit-node--ig">
+                    <img src="${SOCIAL_ICONS.instagram}" alt="" />
+                  </div>
+                  <div class="rk-orbit-node rk-orbit-node--yt">
+                    <img src="${SOCIAL_ICONS.youtube}" alt="" />
+                  </div>
+                  <div class="rk-orbit-node rk-orbit-node--tt">
+                    <img src="${SOCIAL_ICONS.tiktok}" alt="" />
+                  </div>
+                </div>
+              </article>
+
+              <div class="rk-mission-kpis">
+                ${MISSION_DATA.kpis
+                  .map(
+                    (kpi) => `
+                  <article class="rk-kpi-card">
+                    <div class="rk-kpi-top">
+                      <span class="rk-kpi-val">${kpi.value}${kpi.suffix}</span>
+                      ${
+                        kpi.icon === 'star'
+                          ? `<span class="rk-kpi-star" aria-hidden="true">★</span>`
+                          : `<span class="rk-kpi-trend" aria-hidden="true">${ICONS.trendUp}</span>`
+                      }
+                    </div>
+                    <div class="rk-kpi-label">${kpi.label}</div>
+                  </article>
+                `,
+                  )
+                  .join('')}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 03. SERVICIOS INTEGRALES + COMPLEMENTARIOS -->
-      <section id="servicios" class="cl-section cl-section--chalk">
-        <div class="cl-container">
-          <div class="cl-section-head cl-section-head--split">
+      <!-- 3. FEATURED CLIENT QUOTE #1 -->
+      ${renderQuoteBand(QUOTE_TOP)}
+
+      <!-- 4. CASE STUDIES -->
+      <section class="rk-section" id="casos">
+        <div class="rk-container">
+          <div class="rk-cases-header rk-reveal">
             <div>
-              <span class="cl-kicker">02 / SERVICIOS</span>
-              <h2 class="cl-display-h2">
-                ${renderBeni('SERVICIO INTEGRAL')}
-                <span class="cl-accent-magenta">${renderBeni('DE PUNTA A PUNTA.')}</span>
-              </h2>
+              <span class="rk-eyebrow-pill">Casos de Éxito</span>
+              <h2 class="rk-h2">Historias de <span class="rk-serif">Éxito</span> Real</h2>
             </div>
-            <p class="cl-section-intro">
-              ${escapeHtml(BRIEF_COPY.positioningBody)}
+            <p>
+              Así transformamos la comunicación de marcas, empresas y profesionales en contenido
+              real que genera posicionamiento y consultas.
             </p>
           </div>
 
-          <div class="cl-services-grid">
-            ${CORE_SERVICES.map(
-              (srv, idx) => `
-              <article class="cl-service-item">
-                <span class="cl-service-item__num">${escapeHtml(srv.num)}</span>
-                <h3>${escapeHtml(srv.title)}</h3>
-                <p>${formatRichCopy(srv.desc, BOLD_PHRASES.coreServiceDesc[idx] || [])}</p>
+          <div class="rk-cases-shell">
+            ${CASE_STUDIES.map(
+              (cs) => `
+              <article class="rk-case-row ${cs.layout === 'photo-left' ? 'rk-case-row--reverse' : ''} rk-reveal">
+                <div class="rk-case-body">
+                  <div class="rk-case-badge">
+                    <span class="rk-case-brand-serif">${cs.brandWordmark}</span>
+                    <img src="${cs.avatar}" alt="${cs.author}" loading="lazy" />
+                    <div>
+                      <div class="rk-author-name">
+                        <span>${cs.author}</span>
+                        <span class="rk-verified">${ICONS.verified}</span>
+                      </div>
+                      <div class="rk-author-role">${cs.role}</div>
+                    </div>
+                  </div>
+
+                  <h3 class="rk-case-title">${cs.title}</h3>
+                  <p class="rk-case-desc">${cs.description}</p>
+
+                  <div class="rk-case-metrics">
+                    ${cs.metrics
+                      .map(
+                        (m) => `
+                      <div class="rk-metric-tile">
+                        <div class="rk-metric-val">${m.value}</div>
+                        <div class="rk-metric-lbl">${m.label}</div>
+                        <div class="rk-metric-sub">${m.sub}</div>
+                      </div>
+                    `,
+                      )
+                      .join('')}
+                  </div>
+                </div>
+
+                <div class="rk-case-media">
+                  <img src="${cs.image}" alt="${cs.imageAlt}" loading="lazy" />
+                  <span class="rk-case-media-word">${cs.overlayWord}</span>
+                </div>
+              </article>
+            `,
+            ).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MID-PAGE CTA + 5-CARD PHONE REELS CAROUSEL -->
+      <section class="rk-showcase" id="showcase">
+        <div class="rk-container rk-reveal">
+          <div class="rk-status-pill">
+            <span class="rk-status-badge">Producción In-House</span>
+            <span>Neuquén + Buenos Aires</span>
+          </div>
+
+          <h2 class="rk-h2">
+            ¿<span class="rk-serif">Listo</span> para ver estos resultados<br />
+            en tu <span class="rk-serif">marca</span>?
+          </h2>
+
+          <p class="rk-section-sub">
+            Combinamos estrategia, rodaje, edición y gestión continua para que vos te enfoques en
+            hacer crecer tu negocio.
+          </p>
+
+          <div class="rk-hero-cta">
+            <a href="#contacto" class="rk-btn-primary">Agendar llamada estratégica</a>
+          </div>
+        </div>
+
+        <div class="rk-showcase-stage rk-reveal">
+          <div class="rk-carousel-row" id="showcase-row">
+            <button
+              type="button"
+              class="rk-side-card rk-side-card--outer rk-side-card--fade-left"
+              data-slot="0"
+              aria-label="Ver proyecto anterior lejano"
+            >
+              <img src="${SHOWCASE_REELS[0].image}" alt="${SHOWCASE_REELS[0].client}" />
+              <span class="rk-side-card-tag">${SHOWCASE_REELS[0].client}</span>
+            </button>
+
+            <button
+              type="button"
+              class="rk-side-card"
+              data-slot="1"
+              aria-label="Ver proyecto anterior"
+            >
+              <img src="${SHOWCASE_REELS[1].image}" alt="${SHOWCASE_REELS[1].client}" />
+              <span class="rk-side-card-tag">${SHOWCASE_REELS[1].client}</span>
+            </button>
+
+            <div class="rk-showcase-phone-box">
+              <div class="rk-float-chip rk-float-chip--tl">
+                <div class="rk-float-chip-val" id="sc-badge-top-val">${initialShowcaseReel.badgeTop.value}</div>
+                <div class="rk-float-chip-lbl" id="sc-badge-top-lbl">${initialShowcaseReel.badgeTop.label}</div>
+              </div>
+
+              ${renderPhoneMockup(initialShowcaseReel, 'sc-phone')}
+
+              <div class="rk-float-chip rk-float-chip--br">
+                <div class="rk-float-chip-val" id="sc-badge-bot-val">${initialShowcaseReel.badgeBottom.value}</div>
+                <div class="rk-float-chip-lbl" id="sc-badge-bot-lbl">${initialShowcaseReel.badgeBottom.label}</div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="rk-side-card"
+              data-slot="3"
+              aria-label="Ver siguiente proyecto"
+            >
+              <img src="${SHOWCASE_REELS[3].image}" alt="${SHOWCASE_REELS[3].client}" />
+              <span class="rk-side-card-tag">${SHOWCASE_REELS[3].client}</span>
+            </button>
+
+            <button
+              type="button"
+              class="rk-side-card rk-side-card--outer rk-side-card--fade-right"
+              data-slot="4"
+              aria-label="Ver siguiente proyecto lejano"
+            >
+              <img src="${SHOWCASE_REELS[4].image}" alt="${SHOWCASE_REELS[4].client}" />
+              <span class="rk-side-card-tag">${SHOWCASE_REELS[4].client}</span>
+            </button>
+          </div>
+
+          <div class="rk-phone-controls" style="margin-top: 22px" aria-label="Controles del carrusel de proyectos">
+            <button type="button" class="rk-phone-arrow" id="sc-prev" aria-label="Proyecto anterior">
+              ${ICONS.chevronLeft}
+            </button>
+            <div class="rk-phone-dots" id="sc-dots">
+              ${SHOWCASE_REELS.map(
+                (r, i) => `
+                <button
+                  type="button"
+                  class="rk-phone-dot ${i === initialShowcaseIdx ? 'is-active' : ''}"
+                  data-sc-dot="${i}"
+                  aria-label="Ver ${r.client}"
+                ></button>
+              `,
+              ).join('')}
+            </div>
+            <button type="button" class="rk-phone-arrow" id="sc-next" aria-label="Siguiente proyecto">
+              ${ICONS.chevronRight}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FEATURED CLIENT QUOTE #2 -->
+      ${renderQuoteBand(QUOTE_MID)}
+
+      <!-- 7. WORK PROCESS — 5-COLUMN VERTICAL TIMELINE -->
+      <section class="rk-section" id="proceso">
+        <div class="rk-container">
+          <div class="rk-section-head rk-reveal">
+            <span class="rk-eyebrow-pill">Nuestro Proceso</span>
+            <h2 class="rk-h2">
+              Cómo trabaja Sandos<br />
+              Sistema <span class="rk-serif">Simple</span> de punta a punta
+            </h2>
+          </div>
+
+          <div class="rk-process-board">
+            <div class="rk-process-grid-lines" aria-hidden="true">
+              <div class="rk-process-col-line"><span class="rk-process-week">Paso 01</span></div>
+              <div class="rk-process-col-line"><span class="rk-process-week">Paso 02</span></div>
+              <div class="rk-process-col-line"><span class="rk-process-week">Paso 03</span></div>
+              <div class="rk-process-col-line"><span class="rk-process-week">Paso 04</span></div>
+              <div class="rk-process-col-line"><span class="rk-process-week">Escala</span></div>
+            </div>
+
+            <div class="rk-process-cards">
+              ${PROCESS_STEPS.map((step, i) => renderProcessCard(step, i)).join('')}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. TESTIMONIALS — REAL SANDOS CLIENT QUOTES -->
+      <section class="rk-section" id="testimonios">
+        <div class="rk-container">
+          <div class="rk-section-head rk-reveal">
+            <span class="rk-eyebrow-pill">Testimonios</span>
+            <h2 class="rk-h2">
+              Historias <span class="rk-serif">Reales,</span><br />
+              Resultados <span class="rk-serif">Reales</span>
+            </h2>
+            <p class="rk-section-sub">
+              Mensajes reales de marcas, empresas y profesionales que confían en Sandos para su
+              estrategia, producción audiovisual y crecimiento digital.
+            </p>
+          </div>
+
+          <div class="rk-testi-grid">
+            ${TESTIMONIALS.map(
+              (t) => `
+              <article class="rk-testi-card rk-reveal">
+                <div>
+                  <div class="rk-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+                  <p class="rk-testi-quote">${t.quote}</p>
+                </div>
+                <div class="rk-testi-foot">
+                  <div class="rk-testi-person">
+                    <img src="${t.avatar}" alt="${t.name}" loading="lazy" />
+                    <div>
+                      <div class="rk-testi-name">${t.name}</div>
+                      <div class="rk-testi-role">${t.role}</div>
+                    </div>
+                  </div>
+                  <img class="rk-testi-mark" src="${BRAND.logoS2Magenta}" alt="" aria-hidden="true" />
+                </div>
+              </article>
+            `,
+            ).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. SERVICES ECOSYSTEM (RANKUP 3-CARD EDITORIAL SHOWCASE) -->
+      <section class="rk-section" id="servicios">
+        <div class="rk-container">
+          <div class="rk-eco-head rk-reveal">
+            <div>
+              <span class="rk-eyebrow-pill">Servicios Integrales</span>
+              <h2 class="rk-h2">Todo nuestro <span class="rk-serif">Ecosistema</span></h2>
+            </div>
+            <a href="#contacto" class="rk-btn-primary rk-btn-sm">Consultar por mi marca</a>
+          </div>
+
+          <div class="rk-eco-grid">
+            ${ECOSYSTEM_CARDS.map(
+              (card) => `
+              <article class="rk-eco-card rk-reveal">
+                <div class="rk-eco-img">
+                  <img src="${card.image}" alt="${card.alt}" loading="lazy" />
+                </div>
+                <div class="rk-eco-body">
+                  <div class="rk-eco-meta">
+                    <span>${card.meta}</span>
+                    <span class="rk-eco-dot" aria-hidden="true"></span>
+                    <span>${card.tag}</span>
+                  </div>
+                  <h3>${card.title}</h3>
+                  <p>${card.desc}</p>
+                </div>
               </article>
             `,
             ).join('')}
           </div>
 
-          <!-- Complementary Services -->
-          <div class="cl-comp-block">
-            <div class="cl-comp-block__head">
-              <span class="cl-kicker">03 / PRODUCCIÓN Y COMPLEMENTOS</span>
-              <h3 class="cl-sub-display">${renderBeni('SERVICIOS COMPLEMENTARIOS')}</h3>
+          <div class="rk-sectors-bar rk-reveal">
+            <span class="rk-sectors-label">Sectores con los que trabajamos:</span>
+            <div class="rk-sectors-pills">
+              ${BRIEF_COPY.sectors.map((s) => `<span class="rk-sector-pill">${s}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. FAQ — SPLIT 2-COLUMN -->
+      <section class="rk-section" id="faq">
+        <div class="rk-container">
+          <div class="rk-faq-grid">
+            <div class="rk-faq-sticky rk-reveal">
+              <span class="rk-eyebrow-pill">FAQ</span>
+              <h2 class="rk-h2">
+                Todo lo que<br />
+                necesitás <span class="rk-serif">Saber</span>
+              </h2>
+              <p>
+                Te ayudamos a ordenar tu comunicación, producir contenido profesional y sostener un
+                sistema que genere resultados reales.
+              </p>
             </div>
 
-            <div class="cl-comp-grid">
-              ${COMPLEMENTARY_SERVICES.map(
-                (comp, idx) => `
-                <article class="cl-comp-card cl-comp-card--${comp.theme}">
-                  <span class="cl-comp-card__eyebrow">${escapeHtml(comp.eyebrow)}</span>
-                  <h4>${renderBeni(comp.title.toUpperCase())}</h4>
-                  <p>${formatRichCopy(comp.desc, BOLD_PHRASES.compServiceDesc[idx] || [])}</p>
+            <div class="rk-faq-list" id="rk-faq-list">
+              ${FAQ_ITEMS.map(
+                (item, idx) => `
+                <article class="rk-faq-item ${idx === 0 ? 'is-open' : ''} rk-reveal">
+                  <button
+                    type="button"
+                    class="rk-faq-btn"
+                    aria-expanded="${idx === 0 ? 'true' : 'false'}"
+                    aria-controls="rk-faq-panel-${idx}"
+                  >
+                    <span class="rk-faq-q">${item.q}</span>
+                    <span class="rk-faq-chevron">${ICONS.chevronDown}</span>
+                  </button>
+                  <div class="rk-faq-panel" id="rk-faq-panel-${idx}">
+                    <div class="rk-faq-panel-inner">
+                      <div class="rk-faq-answer">${item.a}</div>
+                    </div>
+                  </div>
                 </article>
               `,
               ).join('')}
             </div>
           </div>
-
-          <!-- Geographic Coverage Banner -->
-          <div class="cl-coverage-strip">
-            <div class="cl-coverage-strip__copy">
-              <span class="cl-pill cl-pill--yellow">COBERTURA GEOGRÁFICA</span>
-              <h3>${renderBeni(BRIEF_COPY.coverageHeadline.toUpperCase())}</h3>
-              <p>${formatRichCopy(BRIEF_COPY.coverageBody, BOLD_PHRASES.coverageBody)}</p>
-            </div>
-            <a href="#contacto" class="cl-btn cl-btn--yellow">Coordinar producción →</a>
-          </div>
         </div>
       </section>
 
-      <!-- 04. DIFERENCIAL + ESTUDIO SANDOS (OBSIDIAN SHOWCASE) -->
-      <section id="estudio" class="cl-section cl-section--obsidian">
-        <div class="cl-container">
-          <div class="cl-diff-grid">
-            <div>
-              <span class="cl-kicker cl-kicker--yellow">04 / DIFERENCIAL</span>
-              <h2 class="cl-display-h2 cl-display-h2--light">
-                ${renderBeni('EL CONTENIDO ES')}
-                <span class="cl-accent-yellow">${renderBeni('NUESTRA FORTALEZA.')}</span>
-              </h2>
+      <!-- 11. FINAL CONTACT / BRIEF SECTION -->
+      <section class="rk-contact-section" id="contacto">
+        <div class="rk-container">
+          <div class="rk-reveal">
+            <div class="rk-status-pill">
+              <span class="rk-status-badge">NQN + BUE</span>
+              <span>Respuesta directa por WhatsApp</span>
             </div>
-            <div class="cl-diff-copy">
-              <p class="cl-diff-copy__lead">${escapeHtml(BRIEF_COPY.differentialCopy[0])}</p>
-              <p>${formatRichCopy(BRIEF_COPY.differentialCopy[1], BOLD_PHRASES.differentialCopy[1])}</p>
-              <p>${formatRichCopy(BRIEF_COPY.differentialCopy[2], BOLD_PHRASES.differentialCopy[2])}</p>
-            </div>
-          </div>
-
-          <div class="cl-formats-bar" aria-label="Formatos que producimos">
-            <span class="cl-formats-bar__label">Formatos que producimos</span>
-            <div class="cl-chip-cloud">
-              ${BRIEF_COPY.differentialFormats
-                .map((fmt) => `<span class="cl-chip cl-chip--dark">${escapeHtml(fmt)}</span>`)
-                .join('')}
-            </div>
-          </div>
-
-          <!-- Highlighted Estudio Sandos Block -->
-          <div class="cl-studio-showcase">
-            <div class="cl-studio-showcase__copy">
-              <span class="cl-pill cl-pill--yellow">${escapeHtml(BRIEF_COPY.studio.eyebrow)}</span>
-              <h3 class="cl-studio-showcase__title">${renderBeni(BRIEF_COPY.studio.title.toUpperCase())}</h3>
-              <p class="cl-studio-showcase__desc">${formatRichCopy(BRIEF_COPY.studio.desc, BOLD_PHRASES.studioDesc)}</p>
-
-              <div class="cl-studio-callout">
-                <strong>${renderBeni(BRIEF_COPY.studio.tagline.toUpperCase())}</strong>
-                <p>${formatRichCopy(BRIEF_COPY.studio.note, BOLD_PHRASES.studioNote)}</p>
-              </div>
-
-              <div class="cl-chip-cloud">
-                ${BRIEF_COPY.studio.outputs
-                  .map((out) => `<span class="cl-chip cl-chip--magenta">${escapeHtml(out)}</span>`)
-                  .join('')}
-              </div>
-
-              <div class="cl-studio-actions">
-                <a href="#contacto" class="cl-btn cl-btn--yellow">Reservar jornada en estudio →</a>
-              </div>
-            </div>
-
-            <div class="cl-studio-showcase__media">
-              <figure class="cl-studio-img cl-studio-img--main">
-                <img
-                  src="/assets/ig/post-03-studio-mic.jpg"
-                  alt="Estudio Sandos equipado con micrófonos e iluminación profesional"
-                  width="640"
-                  height="640"
-                  loading="lazy"
-                />
-              </figure>
-              <figure class="cl-studio-img cl-studio-img--inset">
-                <img
-                  src="/assets/ig/post-12-studio-dupla.jpg"
-                  alt="Grabación conversacional y podcast en Estudio Sandos"
-                  width="640"
-                  height="640"
-                  loading="lazy"
-                />
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 05. MÉTODO EN 6 PASOS -->
-      <section id="metodo" class="cl-section cl-section--chalk">
-        <div class="cl-container">
-          <div class="cl-section-head">
-            <span class="cl-kicker">05 / MÉTODO</span>
-            <h2 class="cl-display-h2">
-              ${renderBeni('CÓMO')}
-              <span class="cl-accent-magenta">${renderBeni('TRABAJAMOS.')}</span>
+            <h2 class="rk-h2">
+              ¿Listo para escalar<br />
+              tu <span class="rk-serif">Crecimiento</span>?
             </h2>
-          </div>
-
-          <ol class="cl-method-grid">
-            ${PROCESS_CARDS.map(
-              (step, idx) => `
-              <li class="cl-method-card">
-                <span class="cl-method-card__num">${escapeHtml(step.num)}</span>
-                <h3>${renderBeni(step.title)}</h3>
-                <p>${formatRichCopy(step.desc, BOLD_PHRASES.processDesc[idx] || [])}</p>
-              </li>
-            `,
-            ).join('')}
-          </ol>
-
-          <div class="cl-method-closing">
-            <p>${renderBeni(BRIEF_COPY.methodClosing.toUpperCase())}</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 06. PORTFOLIO / TRABAJOS + SECTORES -->
-      <section id="trabajos" class="cl-section cl-section--blush">
-        <div class="cl-container">
-          <div class="cl-section-head cl-section-head--split">
-            <div>
-              <span class="cl-kicker">06 / PORTFOLIO &amp; TRABAJOS</span>
-              <h2 class="cl-display-h2">
-                ${renderBeni('TRABAJOS REALES,')}
-                <span class="cl-accent-magenta">${renderBeni('MARCAS VISIBLES.')}</span>
-              </h2>
-            </div>
-            <p class="cl-section-intro">
-              ${escapeHtml(BRIEF_COPY.portfolioQuote)}
+            <p class="rk-section-sub">
+              Tu marca ya tiene algo para contar. Contanos sobre tu proyecto y armemos una
+              estrategia clara con producción real.
             </p>
           </div>
 
-          <div class="cl-filter-row" role="tablist" aria-label="Filtrar trabajos por categoría">
-            ${PORTFOLIO_FILTERS.map(
-              (cat) => `
-              <button
-                type="button"
-                role="tab"
-                aria-selected="${cat === state.activeFilter ? 'true' : 'false'}"
-                class="cl-filter-btn ${cat === state.activeFilter ? 'is-active' : ''}"
-                data-action="filter-work"
-                data-filter="${escapeHtml(cat)}"
-              >
-                ${escapeHtml(cat)}
-              </button>
-            `,
-            ).join('')}
-          </div>
+          <div class="rk-contact-frame rk-reveal">
+            <div class="rk-contact-card">
+              <aside class="rk-contact-side">
+                <div>
+                  <div class="rk-contact-logo">
+                    <img src="${BRAND.logoS2White}" alt="Sandos S2" />
+                  </div>
+                  <h3>Llamada de Diagnóstico</h3>
+                  <p>
+                    Completá este brief en 1 minuto y lo recibimos directo en nuestro WhatsApp para
+                    coordinar una charla enfocada en tu marca.
+                  </p>
 
-          <div id="cl-portfolio-grid" class="cl-work-grid">
-            ${renderPortfolioCards()}
-          </div>
-
-          <!-- Sectors & Experience -->
-          <div class="cl-sectors-box">
-            <div class="cl-sectors-box__head">
-              <span class="cl-kicker">SECTORES &amp; EXPERIENCIA</span>
-              <p>${formatRichCopy(BRIEF_COPY.sectorsNote, BOLD_PHRASES.sectorsNote)}</p>
-            </div>
-            <ul class="cl-sectors-list">
-              ${BRIEF_COPY.sectors
-                .map((sector) => `<li>${escapeHtml(sector)}</li>`)
-                .join('')}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 07. FAQ COMPACT -->
-      <section id="faq" class="cl-section cl-section--chalk cl-section--compact">
-        <div class="cl-container cl-faq-layout">
-          <div>
-            <span class="cl-kicker">PREGUNTAS FRECUENTES</span>
-            <h2 class="cl-display-h2">
-              ${renderBeni('RESPUESTAS')}
-              <span class="cl-accent-magenta">${renderBeni('CLARAS.')}</span>
-            </h2>
-          </div>
-
-          <div class="cl-faq-list">
-            ${FAQ_ITEMS.map(
-              (item, idx) => `
-              <details class="cl-faq-item" ${idx === 0 ? 'open' : ''}>
-                <summary>
-                  <span>${escapeHtml(item.q)}</span>
-                  <span class="cl-faq-item__icon" aria-hidden="true">+</span>
-                </summary>
-                <div class="cl-faq-item__body">
-                  <p>${formatRichCopy(item.a, BOLD_PHRASES.faqAnswer[idx] || [])}</p>
+                  <div class="rk-contact-meta">
+                    <div class="rk-meta-row">
+                      <span class="rk-meta-dot">${ICONS.clock}</span>
+                      <span>20 min · Sin cargo</span>
+                    </div>
+                    <div class="rk-meta-row">
+                      <span class="rk-meta-dot">${ICONS.video}</span>
+                      <span>Google Meet / Zoom o Estudio Sandos</span>
+                    </div>
+                    <div class="rk-meta-row">
+                      <span class="rk-meta-dot">${ICONS.pin}</span>
+                      <span>Neuquén + Buenos Aires</span>
+                    </div>
+                  </div>
                 </div>
-              </details>
-            `,
-            ).join('')}
-          </div>
-        </div>
-      </section>
 
-      <!-- 08. CONTACTO & CIERRE COMERCIAL -->
-      <section id="contacto" class="cl-section cl-section--contact">
-        <div class="cl-container cl-contact-grid">
-          <div class="cl-contact__info">
-            <span class="cl-pill cl-pill--obsidian">07 / CONTACTO · NEUQUÉN + BUENOS AIRES</span>
-            <h2 class="cl-display-h2 cl-contact__title">
-              <span>${renderBeni(BRIEF_COPY.finalCtaTitle[0].toUpperCase())}</span>
-              <span class="cl-contact__highlight">${renderBeni(BRIEF_COPY.finalCtaTitle[1].toUpperCase())}</span>
-            </h2>
-            <p class="cl-contact__sub">${formatRichCopy(BRIEF_COPY.finalCtaSub, BOLD_PHRASES.finalCtaSub)}</p>
-
-            <div class="cl-contact__direct">
-              <a
-                href="${BRAND.whatsappUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="cl-btn cl-btn--dark"
-              >
-                Escribir directo por WhatsApp ↗
-              </a>
-              <a
-                href="${BRAND.instagramUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="cl-link-inline"
-              >
-                Instagram ${BRAND.handle} ↗
-              </a>
-            </div>
-          </div>
-
-          <div class="cl-contact__card">
-            <form id="classic-contact-form" class="cl-form" novalidate>
-              <div class="cl-form__row">
-                <div class="cl-field">
-                  <label for="cl-fullname">Nombre y apellido *</label>
-                  <input
-                    id="cl-fullname"
-                    name="fullName"
-                    type="text"
-                    autocomplete="name"
-                    placeholder="Ej: Martín López"
-                    required
-                  />
-                </div>
-                <div class="cl-field">
-                  <label for="cl-brand">Marca / Empresa *</label>
-                  <input
-                    id="cl-brand"
-                    name="brand"
-                    type="text"
-                    autocomplete="organization"
-                    placeholder="Ej: Estudio Austral"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div class="cl-form__row">
-                <div class="cl-field">
-                  <label for="cl-handle">Instagram o sitio web</label>
-                  <input
-                    id="cl-handle"
-                    name="handleOrWeb"
-                    type="text"
-                    placeholder="@tumarca o tumarca.com.ar"
-                  />
-                </div>
-                <div class="cl-field">
-                  <label for="cl-whatsapp">WhatsApp</label>
-                  <input
-                    id="cl-whatsapp"
-                    name="whatsapp"
-                    type="tel"
-                    autocomplete="tel"
-                    placeholder="+54 9 299 ..."
-                  />
-                </div>
-              </div>
-
-              <fieldset class="cl-fieldset">
-                <legend>Ciudad</legend>
-                <div class="cl-choice-row">
-                  ${CONTACT_CITIES.map(
-                    (city, idx) => `
-                    <label class="cl-choice-pill">
-                      <input type="radio" name="city" value="${escapeHtml(city)}" ${idx === 0 ? 'checked' : ''} />
-                      <span>${escapeHtml(city)}</span>
-                    </label>
-                  `,
-                  ).join('')}
-                </div>
-              </fieldset>
-
-              <fieldset class="cl-fieldset">
-                <legend>¿Qué necesitás?</legend>
-                <div class="cl-choice-row">
-                  ${CONTACT_NEEDS.map(
-                    (need, idx) => `
-                    <label class="cl-choice-pill">
-                      <input type="checkbox" name="needs" value="${escapeHtml(need)}" ${idx === 0 ? 'checked' : ''} />
-                      <span>${escapeHtml(need)}</span>
-                    </label>
-                  `,
-                  ).join('')}
-                </div>
-              </fieldset>
-
-              <p id="cl-form-error" class="cl-form-error" role="alert" hidden></p>
-
-              <button type="submit" class="cl-btn cl-btn--magenta cl-btn--full cl-btn--lg">
-                ${escapeHtml(BRIEF_COPY.finalCtaBtn)} →
-              </button>
-
-              <div id="cl-form-feedback" class="cl-form-feedback" aria-live="polite" hidden>
-                <p><strong>¡Listo!</strong> Armamos tu resumen para WhatsApp.</p>
-                <div class="cl-form-feedback__actions">
-                  <a id="cl-wa-fallback" href="${BRAND.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="cl-btn cl-btn--dark cl-btn--sm">
-                    Abrir WhatsApp ↗
+                <div class="rk-contact-quick">
+                  <a
+                    href="${BRAND.whatsappUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rk-btn-ghost"
+                  >
+                    Escribir directo por WhatsApp ↗
+                  </a>
+                  <a
+                    href="${BRAND.instagramUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rk-btn-ghost"
+                  >
+                    Ver Instagram ${BRAND.handle} ↗
                   </a>
                 </div>
+              </aside>
+
+              <div class="rk-contact-form-wrap">
+                <form id="rk-brief-form" novalidate>
+                  <div class="rk-form-grid">
+                    <div class="rk-field">
+                      <label for="rk-name">Tu nombre *</label>
+                      <input
+                        class="rk-input"
+                        id="rk-name"
+                        name="fullName"
+                        type="text"
+                        placeholder="Ej. Martín Gómez"
+                        required
+                      />
+                    </div>
+                    <div class="rk-field">
+                      <label for="rk-brand">Marca o empresa *</label>
+                      <input
+                        class="rk-input"
+                        id="rk-brand"
+                        name="brand"
+                        type="text"
+                        placeholder="Ej. Solvento / Estudio..."
+                        required
+                      />
+                    </div>
+                    <div class="rk-field">
+                      <label for="rk-handle">Instagram o web</label>
+                      <input
+                        class="rk-input"
+                        id="rk-handle"
+                        name="handleOrWeb"
+                        type="text"
+                        placeholder="@tumarca o tumarca.com"
+                      />
+                    </div>
+                    <div class="rk-field">
+                      <label for="rk-whatsapp">WhatsApp</label>
+                      <input
+                        class="rk-input"
+                        id="rk-whatsapp"
+                        name="whatsapp"
+                        type="tel"
+                        placeholder="+54 9 299 ..."
+                      />
+                    </div>
+
+                    <div class="rk-field rk-field--full">
+                      <label>¿Desde dónde nos escribís?</label>
+                      <div class="rk-chip-group" id="rk-city-chips" role="radiogroup" aria-label="Ciudad">
+                        ${CONTACT_CITIES.map(
+                          (city, i) => `
+                          <button
+                            type="button"
+                            class="rk-choice-chip ${i === 0 ? 'is-selected' : ''}"
+                            data-city="${city}"
+                            aria-pressed="${i === 0 ? 'true' : 'false'}"
+                          >
+                            ${city}
+                          </button>
+                        `,
+                        ).join('')}
+                      </div>
+                    </div>
+
+                    <div class="rk-field rk-field--full">
+                      <label>¿Qué necesitás potenciar?</label>
+                      <div class="rk-chip-group" id="rk-need-chips" aria-label="Servicios de interés">
+                        ${CONTACT_NEEDS.map(
+                          (need, i) => `
+                          <button
+                            type="button"
+                            class="rk-choice-chip ${i < 2 ? 'is-selected' : ''}"
+                            data-need="${need}"
+                            aria-pressed="${i < 2 ? 'true' : 'false'}"
+                          >
+                            ${need}
+                          </button>
+                        `,
+                        ).join('')}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rk-form-footer">
+                    <span class="rk-form-note">Se abrirá WhatsApp con tu brief listo para enviar.</span>
+                    <button type="submit" class="rk-btn-primary">Enviar brief por WhatsApp →</button>
+                  </div>
+
+                  <div class="rk-form-feedback" id="rk-form-feedback" role="status" aria-live="polite"></div>
+                </form>
               </div>
-            </form>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="cl-footer">
-      <div class="cl-container">
-        <div class="cl-footer__top">
-          <div class="cl-footer__brand">
-            <img src="${BRAND.logoS2}" alt="Sandos S2" width="44" height="51" />
-            <div>
-              <strong>SANDOS</strong>
-              <p>Agencia creativa de marketing, contenido y producción audiovisual. Neuquén + Buenos Aires.</p>
+    <!-- 12. FOOTER -->
+    <div class="rk-footer-wrap">
+      <footer class="rk-footer">
+        <div class="rk-footer-top">
+          <div>
+            <div class="rk-footer-squircle">
+              <img src="${BRAND.logoS2Magenta}" alt="Sandos S2" />
             </div>
+            <p class="rk-footer-desc">
+              Agencia creativa de marketing, contenido y producción audiovisual en Neuquén y Buenos
+              Aires.
+            </p>
+            <a href="#contacto" class="rk-btn-primary rk-btn-sm">Agendar llamada estratégica</a>
           </div>
 
-          <div class="cl-footer__links">
-            ${NAV_ITEMS.map((item) => `<a href="${item.href}">${escapeHtml(item.label)}</a>`).join('')}
-            <a href="/">Versión interactiva ↗</a>
+          <div class="rk-footer-col">
+            <h4>Navegación</h4>
+            <ul>
+              <li><a href="#mision">Nuestra Misión</a></li>
+              <li><a href="#casos">Casos de Éxito</a></li>
+              <li><a href="#proceso">Proceso</a></li>
+              <li><a href="#servicios">Servicios</a></li>
+              <li><a href="#faq">Preguntas Frecuentes</a></li>
+            </ul>
+          </div>
+
+          <div class="rk-footer-col">
+            <h4>Contacto & Redes</h4>
+            <ul>
+              <li>
+                <a href="${BRAND.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram</a>
+              </li>
+              <li>
+                <a href="${BRAND.whatsappUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </li>
+              <li><a href="#contacto">Estudio Sandos</a></li>
+            </ul>
+          </div>
+
+          <div class="rk-footer-col">
+            <h4>Versiones</h4>
+            <ul>
+              <li><a href="/clasica.html">Versión Clásica</a></li>
+              <li><a href="/nueva.html">Versión Oscura</a></li>
+              <li><a href="/">Portada Sandos</a></li>
+            </ul>
           </div>
         </div>
 
-        <div class="cl-footer__wordmark">
-          ${renderWordmarkSvg('cl-footer__wordmark-svg')}
+        <div class="rk-footer-bar">
+          <span>© 2026 Sandos Agency. Todos los derechos reservados.</span>
+          <span>Neuquén + Buenos Aires · Desde 2019</span>
         </div>
 
-        <div class="cl-footer__bottom">
-          <span>© 2026 SANDOS · Desde 2019 · Neuquén + Buenos Aires</span>
-          <div class="cl-footer__socials">
-            <a href="${BRAND.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram (${BRAND.handle})</a>
-            <a href="${BRAND.whatsappUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          </div>
-        </div>
-      </div>
-    </footer>
+        <div class="rk-footer-watermark" aria-hidden="true">SANDOS</div>
+      </footer>
+    </div>
   `;
 }
 
-function openCaseDialog(caseId) {
-  const proj = FEATURED_PROJECTS.find((p) => p.id === caseId) || FEATURED_PROJECTS[0];
-  if (!proj || !caseDialog) return;
+function updatePhoneContent(prefix, reel) {
+  const img = document.getElementById(`${prefix}-img`);
+  const avatar = document.getElementById(`${prefix}-avatar`);
+  const likes = document.getElementById(`${prefix}-likes`);
+  const comments = document.getElementById(`${prefix}-comments`);
+  const shares = document.getElementById(`${prefix}-shares`);
+  const client = document.getElementById(`${prefix}-client`);
+  const handle = document.getElementById(`${prefix}-handle`);
+  const caption = document.getElementById(`${prefix}-caption`);
+  const audio = document.getElementById(`${prefix}-audio`);
 
-  state.activeCaseId = proj.id;
-  state.activeStoryIndex = 0;
-
-  const stories = proj.stories || [proj.image];
-  document.getElementById('cl-dialog-cat').textContent = proj.categoryLabel.toUpperCase();
-  document.getElementById('cl-dialog-sub').textContent = proj.subtitle;
-  document.getElementById('cl-dialog-title').innerHTML = renderBeni(proj.title);
-  document.getElementById('cl-dialog-desc').textContent = proj.summary;
-  document.getElementById('cl-dialog-ig').href = proj.url;
-  document.getElementById('cl-dialog-tags').innerHTML = proj.tags
-    .map((t) => `<span class="cl-chip cl-chip--blush">${escapeHtml(t)}</span>`)
-    .join('');
-
-  const imgEl = document.getElementById('cl-dialog-img');
-  imgEl.src = stories[0];
-  imgEl.alt = proj.title;
-
-  const thumbsEl = document.getElementById('cl-dialog-thumbs');
-  thumbsEl.innerHTML = stories
-    .map(
-      (src, idx) => `
-      <button
-        type="button"
-        class="cl-dialog__thumb ${idx === 0 ? 'is-active' : ''}"
-        data-action="select-story"
-        data-story-idx="${idx}"
-        aria-label="Ver foto ${idx + 1} de ${escapeHtml(proj.title)}"
-      >
-        <img src="${src}" alt="" width="80" height="80" />
-      </button>
-    `,
-    )
-    .join('');
-
-  caseDialog.showModal();
+  if (img) {
+    img.style.opacity = '0.35';
+    window.setTimeout(() => {
+      img.src = reel.image;
+      img.alt = `${reel.client} — Reel producido por Sandos`;
+      img.style.opacity = '1';
+    }, 110);
+  }
+  if (avatar && reel.avatar) avatar.src = reel.avatar;
+  if (likes) likes.textContent = reel.likes;
+  if (comments) comments.textContent = reel.comments;
+  if (shares) shares.textContent = reel.shares;
+  if (client) client.textContent = reel.client;
+  if (handle) handle.textContent = reel.handle;
+  if (caption) caption.textContent = reel.caption;
+  if (audio) audio.textContent = reel.audio;
 }
 
-function bindEvents() {
-  document.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-action]');
-    if (!trigger) return;
+function initHeroPhone() {
+  let idx = 0;
+  let timer = null;
+  const dots = Array.from(document.querySelectorAll('[data-hero-dot]'));
+  const stage = document.getElementById('hero-reel-stage');
 
-    const action = trigger.dataset.action;
+  function goTo(nextIdx) {
+    idx = (nextIdx + HERO_REELS.length) % HERO_REELS.length;
+    updatePhoneContent('hero-phone', HERO_REELS[idx]);
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+  }
 
-    if (action === 'toggle-mobile-menu') {
-      state.mobileMenuOpen = !state.mobileMenuOpen;
-      const drawer = document.getElementById('mobile-nav-drawer');
-      if (drawer) drawer.hidden = !state.mobileMenuOpen;
-      trigger.setAttribute('aria-expanded', state.mobileMenuOpen ? 'true' : 'false');
-      trigger.classList.toggle('is-open', state.mobileMenuOpen);
-    } else if (action === 'close-mobile-menu') {
-      state.mobileMenuOpen = false;
-      const drawer = document.getElementById('mobile-nav-drawer');
-      const btn = document.querySelector('[data-action="toggle-mobile-menu"]');
-      if (drawer) drawer.hidden = true;
-      btn?.setAttribute('aria-expanded', 'false');
-      btn?.classList.remove('is-open');
-    } else if (action === 'filter-work') {
-      const nextFilter = trigger.dataset.filter || 'Todos';
-      state.activeFilter = nextFilter;
-      document.querySelectorAll('.cl-filter-btn').forEach((btn) => {
-        const active = btn.dataset.filter === nextFilter;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      const grid = document.getElementById('cl-portfolio-grid');
-      if (grid) grid.innerHTML = renderPortfolioCards();
-    } else if (action === 'open-case') {
-      openCaseDialog(trigger.dataset.caseId);
-    } else if (action === 'select-story') {
-      const idx = Number(trigger.dataset.storyIdx);
-      const proj = FEATURED_PROJECTS.find((p) => p.id === state.activeCaseId);
-      const stories = proj?.stories || [];
-      if (!Number.isNaN(idx) && stories[idx]) {
-        state.activeStoryIndex = idx;
-        const imgEl = document.getElementById('cl-dialog-img');
-        if (imgEl) imgEl.src = stories[idx];
-        document.querySelectorAll('.cl-dialog__thumb').forEach((btn, i) => {
-          btn.classList.toggle('is-active', i === idx);
-        });
-      }
-    } else if (action === 'dialog-to-contact') {
-      caseDialog?.close();
+  function startAuto() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stopAuto();
+    timer = window.setInterval(() => goTo(idx + 1), 4600);
+  }
+
+  function stopAuto() {
+    if (timer) {
+      window.clearInterval(timer);
+      timer = null;
     }
+  }
+
+  document.getElementById('hero-prev')?.addEventListener('click', () => {
+    goTo(idx - 1);
+    startAuto();
+  });
+  document.getElementById('hero-next')?.addEventListener('click', () => {
+    goTo(idx + 1);
+    startAuto();
+  });
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      goTo(Number(dot.dataset.heroDot));
+      startAuto();
+    });
   });
 
-  const form = document.getElementById('classic-contact-form');
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const errorEl = document.getElementById('cl-form-error');
-    const feedbackEl = document.getElementById('cl-form-feedback');
-    const fallbackLink = document.getElementById('cl-wa-fallback');
+  stage?.addEventListener('mouseenter', stopAuto);
+  stage?.addEventListener('mouseleave', startAuto);
+  startAuto();
+}
 
-    const formData = new FormData(form);
-    const fullName = String(formData.get('fullName') || '').trim();
-    const brand = String(formData.get('brand') || '').trim();
+function initShowcaseCarousel() {
+  let active = 2;
+  const total = SHOWCASE_REELS.length;
+  const sideBtns = Array.from(document.querySelectorAll('#showcase-row .rk-side-card'));
+  const dots = Array.from(document.querySelectorAll('[data-sc-dot]'));
+  const topVal = document.getElementById('sc-badge-top-val');
+  const topLbl = document.getElementById('sc-badge-top-lbl');
+  const botVal = document.getElementById('sc-badge-bot-val');
+  const botLbl = document.getElementById('sc-badge-bot-lbl');
 
-    if (!fullName || !brand) {
-      if (errorEl) {
-        errorEl.textContent = 'Completá tu nombre y el nombre de tu marca o empresa para continuar.';
-        errorEl.hidden = false;
+  // Relative offsets for the 4 side cards around the center phone: -2, -1, +1, +2
+  const offsets = [-2, -1, 1, 2];
+
+  function renderState(nextIndex) {
+    active = (nextIndex + total) % total;
+    const centerReel = SHOWCASE_REELS[active];
+    updatePhoneContent('sc-phone', centerReel);
+
+    if (topVal) topVal.textContent = centerReel.badgeTop.value;
+    if (topLbl) topLbl.textContent = centerReel.badgeTop.label;
+    if (botVal) botVal.textContent = centerReel.badgeBottom.value;
+    if (botLbl) botLbl.textContent = centerReel.badgeBottom.label;
+
+    sideBtns.forEach((btn, i) => {
+      const targetIdx = (active + offsets[i] + total) % total;
+      const item = SHOWCASE_REELS[targetIdx];
+      const img = btn.querySelector('img');
+      const tag = btn.querySelector('.rk-side-card-tag');
+      if (img) {
+        img.src = item.image;
+        img.alt = item.client;
       }
-      if (!fullName) form.querySelector('#cl-fullname')?.focus();
-      else form.querySelector('#cl-brand')?.focus();
+      if (tag) tag.textContent = item.client;
+      btn.dataset.targetIndex = String(targetIdx);
+      btn.setAttribute('aria-label', `Ver ${item.client} en el centro`);
+    });
+
+    dots.forEach((dot, i) => dot.classList.toggle('is-active', i === active));
+  }
+
+  sideBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = Number(btn.dataset.targetIndex);
+      if (!Number.isNaN(target)) renderState(target);
+    });
+  });
+
+  document.getElementById('sc-prev')?.addEventListener('click', () => renderState(active - 1));
+  document.getElementById('sc-next')?.addEventListener('click', () => renderState(active + 1));
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => renderState(Number(dot.dataset.scDot)));
+  });
+
+  renderState(active);
+}
+
+function initFaq() {
+  const items = Array.from(document.querySelectorAll('#rk-faq-list .rk-faq-item'));
+  items.forEach((item) => {
+    const btn = item.querySelector('.rk-faq-btn');
+    btn?.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('is-open');
+      items.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('.rk-faq-btn')?.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+}
+
+function initMobileMenu() {
+  const burger = document.getElementById('rk-burger');
+  const drawer = document.getElementById('rk-mobile-drawer');
+  if (!burger || !drawer) return;
+
+  function setOpen(open) {
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    burger.setAttribute('aria-expanded', String(open));
+    burger.innerHTML = open ? ICONS.close : ICONS.menu;
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  burger.addEventListener('click', () => setOpen(!drawer.classList.contains('is-open')));
+  drawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+}
+
+function initBriefForm() {
+  const form = document.getElementById('rk-brief-form');
+  const feedback = document.getElementById('rk-form-feedback');
+  if (!form || !feedback) return;
+
+  let selectedCity = CONTACT_CITIES[0];
+  const selectedNeeds = new Set(CONTACT_NEEDS.slice(0, 2));
+
+  const cityButtons = Array.from(document.querySelectorAll('#rk-city-chips [data-city]'));
+  cityButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedCity = btn.dataset.city || CONTACT_CITIES[0];
+      cityButtons.forEach((b) => {
+        const isCurrent = b === btn;
+        b.classList.toggle('is-selected', isCurrent);
+        b.setAttribute('aria-pressed', String(isCurrent));
+      });
+    });
+  });
+
+  const needButtons = Array.from(document.querySelectorAll('#rk-need-chips [data-need]'));
+  needButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.need;
+      if (!val) return;
+      if (selectedNeeds.has(val)) {
+        selectedNeeds.delete(val);
+        btn.classList.remove('is-selected');
+        btn.setAttribute('aria-pressed', 'false');
+      } else {
+        selectedNeeds.add(val);
+        btn.classList.add('is-selected');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const fullName = String(data.get('fullName') || '').trim();
+    const brand = String(data.get('brand') || '').trim();
+    const handleOrWeb = String(data.get('handleOrWeb') || '').trim();
+    const whatsapp = String(data.get('whatsapp') || '').trim();
+
+    feedback.className = 'rk-form-feedback';
+    if (!fullName || !brand) {
+      feedback.classList.add('is-error');
+      feedback.textContent = 'Completá tu nombre y el de tu marca o empresa para armar el brief.';
       return;
     }
 
-    if (errorEl) errorEl.hidden = true;
-
-    const waUrl = buildWhatsAppBriefUrl({
+    const url = buildWhatsAppBriefUrl({
       fullName,
       brand,
-      handleOrWeb: String(formData.get('handleOrWeb') || '').trim(),
-      whatsapp: String(formData.get('whatsapp') || '').trim(),
-      city: String(formData.get('city') || '').trim(),
-      needs: formData.getAll('needs').map(String),
+      handleOrWeb,
+      whatsapp,
+      city: selectedCity,
+      needs: Array.from(selectedNeeds),
     });
 
-    state.lastBuiltWaUrl = waUrl;
-    if (fallbackLink) fallbackLink.href = waUrl;
-    if (feedbackEl) feedbackEl.hidden = false;
-
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    feedback.classList.add('is-success');
+    feedback.innerHTML = `¡Listo, ${fullName}! Abrimos tu brief en WhatsApp. Si no se abrió automáticamente, <a href="${url}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; font-weight: 700">hacelo desde acá</a>.`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   });
-
-  if (caseDialog && !('closedBy' in HTMLDialogElement.prototype)) {
-    caseDialog.addEventListener('click', (event) => {
-      if (event.target !== caseDialog) return;
-      const rect = caseDialog.getBoundingClientRect();
-      const inside =
-        rect.top <= event.clientY &&
-        event.clientY <= rect.top + rect.height &&
-        rect.left <= event.clientX &&
-        event.clientX <= rect.left + rect.width;
-      if (!inside) caseDialog.close();
-    });
-  }
 }
 
-appEl.innerHTML = renderTemplate();
-bindEvents();
+function initReveals() {
+  const nodes = Array.from(document.querySelectorAll('.rk-reveal'));
+  if (!('IntersectionObserver' in window)) {
+    nodes.forEach((n) => n.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.04, rootMargin: '0px 0px 40px 0px' },
+  );
+
+  nodes.forEach((n) => observer.observe(n));
+}
+
+const appRoot = document.getElementById('app');
+if (appRoot) {
+  appRoot.innerHTML = renderApp();
+  initHeroPhone();
+  initShowcaseCarousel();
+  initFaq();
+  initMobileMenu();
+  initBriefForm();
+  initReveals();
+}
