@@ -741,61 +741,6 @@ a {
   font-size: 14px;
 }
 
-.rk-phone-controls {
-  margin-top: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(15, 15, 18, 0.07);
-  box-shadow: 0 8px 24px rgba(15, 15, 18, 0.07);
-}
-
-.rk-phone-arrow {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid rgba(15, 15, 18, 0.08);
-  background: #ffffff;
-  color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-
-.rk-phone-arrow:hover {
-  background: var(--magenta);
-  border-color: var(--magenta);
-  color: #ffffff;
-}
-
-.rk-phone-dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.rk-phone-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  border: 0;
-  padding: 0;
-  background: rgba(15, 15, 18, 0.18);
-  cursor: pointer;
-  transition: width 0.24s var(--ease), background 0.24s ease;
-}
-
-.rk-phone-dot.is-active {
-  width: 22px;
-  background: var(--magenta);
-}
-
 /* Client Logo Strip */
 .rk-logos {
   margin-top: 38px;

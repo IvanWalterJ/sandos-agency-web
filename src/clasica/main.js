@@ -394,26 +394,6 @@ function renderApp() {
 
           <div class="rk-phone-wrap">
             ${renderHeroPhoneMockup(HERO_REELS)}
-            <div class="rk-phone-controls" aria-label="Cambiar reel de muestra">
-              <button type="button" class="rk-phone-arrow" id="hero-prev" aria-label="Reel anterior">
-                ${ICONS.chevronLeft}
-              </button>
-              <div class="rk-phone-dots" id="hero-dots">
-                ${HERO_REELS.map(
-                  (r, i) => `
-                  <button
-                    type="button"
-                    class="rk-phone-dot ${i === 0 ? 'is-active' : ''}"
-                    data-hero-dot="${i}"
-                    aria-label="Ver ${r.client}"
-                  ></button>
-                `,
-                ).join('')}
-              </div>
-              <button type="button" class="rk-phone-arrow" id="hero-next" aria-label="Siguiente reel">
-                ${ICONS.chevronRight}
-              </button>
-            </div>
           </div>
         </div>
 
@@ -660,27 +640,6 @@ function renderApp() {
                 <div class="rk-float-chip-lbl" id="sc-badge-bot-lbl">${initialShowcaseReel.badgeBottom.label}</div>
               </div>
             </div>
-          </div>
-
-          <div class="rk-phone-controls" style="margin-top: 22px" aria-label="Controles del carrusel de proyectos">
-            <button type="button" class="rk-phone-arrow" id="sc-prev" aria-label="Proyecto anterior">
-              ${ICONS.chevronLeft}
-            </button>
-            <div class="rk-phone-dots" id="sc-dots">
-              ${SHOWCASE_REELS.map(
-                (r, i) => `
-                <button
-                  type="button"
-                  class="rk-phone-dot ${i === initialShowcaseIdx ? 'is-active' : ''}"
-                  data-sc-dot="${i}"
-                  aria-label="Ver ${r.client}"
-                ></button>
-              `,
-              ).join('')}
-            </div>
-            <button type="button" class="rk-phone-arrow" id="sc-next" aria-label="Siguiente proyecto">
-              ${ICONS.chevronRight}
-            </button>
           </div>
         </div>
       </section>
@@ -1097,7 +1056,6 @@ function initHeroPhone() {
 
   const total = HERO_REELS.length;
   const slides = Array.from(track.querySelectorAll('.rk-reel-vslide'));
-  const dots = Array.from(document.querySelectorAll('[data-hero-dot]'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Slots: 0 = clone(last), 1..total = real slides, total+1 = clone(first)
@@ -1143,8 +1101,6 @@ function initHeroPhone() {
         if (isNext && video.preload !== 'auto') video.preload = 'auto';
       }
     });
-
-    dots.forEach((d, i) => d.classList.toggle('is-active', i === activeReal));
   }
 
   function normalizeBoundaryIfNeeded() {
@@ -1168,14 +1124,6 @@ function initHeroPhone() {
     syncVideos();
   }
 
-  function goToReal(targetReal) {
-    normalizeBoundaryIfNeeded();
-    const clamped = ((targetReal % total) + total) % total;
-    slot = clamped + 1;
-    applyTrackPosition(true);
-    syncVideos();
-  }
-
   track.addEventListener('transitionend', (e) => {
     if (e.target !== track || e.propertyName !== 'transform') return;
     if (slot === total + 1 || slot === 0) {
@@ -1192,25 +1140,10 @@ function initHeroPhone() {
   }
 
   function startAuto() {
-    if (reducedMotion || !inView) return;
+    if (!inView || document.hidden) return;
     stopAuto();
-    timer = window.setInterval(() => stepBy(1), 4600);
+    timer = window.setInterval(() => stepBy(1), 3000);
   }
-
-  document.getElementById('hero-prev')?.addEventListener('click', () => {
-    stepBy(-1);
-    startAuto();
-  });
-  document.getElementById('hero-next')?.addEventListener('click', () => {
-    stepBy(1);
-    startAuto();
-  });
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      goToReal(Number(dot.dataset.heroDot));
-      startAuto();
-    });
-  });
 
   // Instagram-style vertical swipe / drag inside the hero phone screen
   screen.addEventListener('pointerdown', (e) => {
@@ -1246,8 +1179,10 @@ function initHeroPhone() {
   screen.addEventListener('pointerup', endDrag);
   screen.addEventListener('pointercancel', endDrag);
 
-  stage?.addEventListener('mouseenter', stopAuto);
-  stage?.addEventListener('mouseleave', startAuto);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAuto();
+    else startAuto();
+  });
 
   if ('IntersectionObserver' in window && stage) {
     const io = new IntersectionObserver(
@@ -1257,7 +1192,7 @@ function initHeroPhone() {
         if (inView) startAuto();
         else stopAuto();
       },
-      { threshold: 0.15 },
+      { threshold: 0.05 },
     );
     io.observe(stage);
   }
@@ -1275,7 +1210,6 @@ function initShowcaseCarousel() {
 
   const total = SHOWCASE_REELS.length;
   const cards = Array.from(track.querySelectorAll('.rk-sc-card'));
-  const dots = Array.from(document.querySelectorAll('[data-sc-dot]'));
   const topVal = document.getElementById('sc-badge-top-val');
   const topLbl = document.getElementById('sc-badge-top-lbl');
   const botVal = document.getElementById('sc-badge-bot-val');
@@ -1347,8 +1281,6 @@ function initShowcaseCarousel() {
     if (topLbl) topLbl.textContent = centerReel.badgeTop.label;
     if (botVal) botVal.textContent = centerReel.badgeBottom.value;
     if (botLbl) botLbl.textContent = centerReel.badgeBottom.label;
-
-    dots.forEach((dot, i) => dot.classList.toggle('is-active', i === realIdx));
   }
 
   function recenterMiddleRingIfNeeded() {
@@ -1379,16 +1311,6 @@ function initShowcaseCarousel() {
     moveToSlot(slot + delta, true);
   }
 
-  function goToReal(targetReal) {
-    recenterMiddleRingIfNeeded();
-    const curReal = ((slot % total) + total) % total;
-    let delta = targetReal - curReal;
-    if (delta > total / 2) delta -= total;
-    if (delta < -total / 2) delta += total;
-    if (delta === 0) return;
-    moveToSlot(slot + delta, true);
-  }
-
   track.addEventListener('transitionend', (e) => {
     if (e.target !== track || e.propertyName !== 'transform') return;
     recenterMiddleRingIfNeeded();
@@ -1402,9 +1324,9 @@ function initShowcaseCarousel() {
   }
 
   function startAuto() {
-    if (reducedMotion || !inView) return;
+    if (!inView || document.hidden) return;
     stopAuto();
-    timer = window.setInterval(() => stepBy(1), 3900);
+    timer = window.setInterval(() => stepBy(1), 3000);
   }
 
   cards.forEach((card, i) => {
@@ -1416,23 +1338,10 @@ function initShowcaseCarousel() {
     });
   });
 
-  document.getElementById('sc-prev')?.addEventListener('click', () => {
-    stepBy(-1);
-    startAuto();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAuto();
+    else startAuto();
   });
-  document.getElementById('sc-next')?.addEventListener('click', () => {
-    stepBy(1);
-    startAuto();
-  });
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      goToReal(Number(dot.dataset.scDot));
-      startAuto();
-    });
-  });
-
-  stage.addEventListener('mouseenter', stopAuto);
-  stage.addEventListener('mouseleave', startAuto);
 
   window.addEventListener('resize', () => {
     applyTrackTransform(false);
@@ -1446,11 +1355,12 @@ function initShowcaseCarousel() {
         if (inView) startAuto();
         else stopAuto();
       },
-      { threshold: 0.15 },
+      { threshold: 0.05 },
     );
     io.observe(stage);
   } else {
     inView = true;
+    startAuto();
   }
 
   track.classList.add('is-instant');
