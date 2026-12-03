@@ -50,47 +50,134 @@ const ICONS = {
   music: `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>`,
 };
 
-function renderPhoneMockup(reel, idPrefix) {
+function renderReelSlideOverlay(reel) {
   return `
-    <div class="rk-iphone" data-phone-id="${idPrefix}">
-      <div class="rk-iphone-screen">
+    <div class="rk-iphone-scrim" aria-hidden="true"></div>
+    <div class="rk-iphone-rail">
+      <div class="rk-rail-avatar">
+        <img src="${reel.avatar || '/assets/ig/avatar.jpg'}" alt="${reel.client}" />
+      </div>
+      <div class="rk-rail-stat">
+        ${ICONS.heart}
+        <span>${reel.likes}</span>
+      </div>
+      <div class="rk-rail-stat">
+        ${ICONS.comment}
+        <span>${reel.comments}</span>
+      </div>
+      <div class="rk-rail-stat">
+        ${ICONS.share}
+        <span>${reel.shares}</span>
+      </div>
+    </div>
+    <div class="rk-iphone-bottom">
+      <div class="rk-reel-client-pill">${reel.client}</div>
+      <p class="rk-reel-handle">${reel.handle}</p>
+      <p class="rk-reel-caption">${reel.caption}</p>
+      <div class="rk-reel-audio">
+        ${ICONS.music}
+        <span>${reel.audio}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderHeroPhoneMockup(reels) {
+  // Clone last before index 0 and first after last for seamless infinite vertical Instagram swipe
+  const slides = [
+    { reel: reels[reels.length - 1], realIdx: reels.length - 1, clone: true },
+    ...reels.map((reel, realIdx) => ({ reel, realIdx, clone: false })),
+    { reel: reels[0], realIdx: 0, clone: true },
+  ];
+
+  return `
+    <div class="rk-iphone rk-iphone--hero" data-phone-id="hero-phone">
+      <div class="rk-iphone-screen rk-iphone-screen--swipe" id="hero-phone-screen">
         <div class="rk-iphone-island" aria-hidden="true"></div>
-        <div class="rk-iphone-media">
-          <img id="${idPrefix}-img" src="${reel.image}" alt="${reel.client} — Reel producido por Sandos" />
-        </div>
-        <div class="rk-iphone-scrim" aria-hidden="true"></div>
         <div class="rk-iphone-top">
           <span>Siguiendo</span>
           <span>|</span>
           <strong>Para vos</strong>
         </div>
-        <div class="rk-iphone-rail">
+
+        <div class="rk-reels-viewport">
+          <div class="rk-reels-vtrack" id="hero-reels-track">
+            ${slides
+              .map(
+                ({ reel, realIdx, clone }, slotIdx) => `
+              <div
+                class="rk-reel-vslide"
+                data-slot="${slotIdx}"
+                data-real-idx="${realIdx}"
+                ${clone ? 'aria-hidden="true"' : ''}
+              >
+                <video
+                  class="rk-reel-video"
+                  src="${reel.video}"
+                  poster="${reel.image}"
+                  muted
+                  loop
+                  playsinline
+                  preload="${slotIdx === 1 || slotIdx === 2 ? 'auto' : 'metadata'}"
+                ></video>
+                ${renderReelSlideOverlay(reel)}
+              </div>
+            `,
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="rk-iphone-tabbar" aria-hidden="true">
+          ${ICONS.home}
+          ${ICONS.search}
+          <span class="rk-tab-plus">+</span>
+          ${ICONS.inbox}
+          ${ICONS.user}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderShowcaseHollowPhone(reel) {
+  return `
+    <div class="rk-iphone rk-iphone--hollow" data-phone-id="sc-phone" aria-hidden="true">
+      <div class="rk-iphone-screen rk-iphone-screen--hollow">
+        <div class="rk-iphone-island"></div>
+        <div class="rk-iphone-scrim rk-iphone-scrim--hollow"></div>
+        <div class="rk-iphone-top">
+          <span>Siguiendo</span>
+          <span>|</span>
+          <strong>Para vos</strong>
+        </div>
+        <div class="rk-iphone-rail" id="sc-phone-hud-rail">
           <div class="rk-rail-avatar">
-            <img id="${idPrefix}-avatar" src="${reel.avatar || '/assets/ig/avatar.jpg'}" alt="${reel.client}" />
+            <img id="sc-phone-avatar" src="${reel.avatar || '/assets/ig/avatar.jpg'}" alt="${reel.client}" />
           </div>
           <div class="rk-rail-stat">
             ${ICONS.heart}
-            <span id="${idPrefix}-likes">${reel.likes}</span>
+            <span id="sc-phone-likes">${reel.likes}</span>
           </div>
           <div class="rk-rail-stat">
             ${ICONS.comment}
-            <span id="${idPrefix}-comments">${reel.comments}</span>
+            <span id="sc-phone-comments">${reel.comments}</span>
           </div>
           <div class="rk-rail-stat">
             ${ICONS.share}
-            <span id="${idPrefix}-shares">${reel.shares}</span>
+            <span id="sc-phone-shares">${reel.shares}</span>
           </div>
         </div>
-        <div class="rk-iphone-bottom">
-          <div class="rk-reel-client-pill" id="${idPrefix}-client">${reel.client}</div>
-          <p class="rk-reel-handle" id="${idPrefix}-handle">${reel.handle}</p>
-          <p class="rk-reel-caption" id="${idPrefix}-caption">${reel.caption}</p>
+        <div class="rk-iphone-bottom" id="sc-phone-hud-bottom">
+          <div class="rk-reel-client-pill" id="sc-phone-client">${reel.client}</div>
+          <p class="rk-reel-handle" id="sc-phone-handle">${reel.handle}</p>
+          <p class="rk-reel-caption" id="sc-phone-caption">${reel.caption}</p>
           <div class="rk-reel-audio">
             ${ICONS.music}
-            <span id="${idPrefix}-audio">${reel.audio}</span>
+            <span id="sc-phone-audio">${reel.audio}</span>
           </div>
         </div>
-        <div class="rk-iphone-tabbar" aria-hidden="true">
+        <div class="rk-iphone-tabbar">
           ${ICONS.home}
           ${ICONS.search}
           <span class="rk-tab-plus">+</span>
@@ -306,7 +393,7 @@ function renderApp() {
           </div>
 
           <div class="rk-phone-wrap">
-            ${renderPhoneMockup(HERO_REELS[0], 'hero-phone')}
+            ${renderHeroPhoneMockup(HERO_REELS)}
             <div class="rk-phone-controls" aria-label="Cambiar reel de muestra">
               <button type="button" class="rk-phone-arrow" id="hero-prev" aria-label="Reel anterior">
                 ${ICONS.chevronLeft}
@@ -519,61 +606,60 @@ function renderApp() {
           </div>
         </div>
 
-        <div class="rk-showcase-stage rk-reveal">
-          <div class="rk-carousel-row" id="showcase-row">
-            <button
-              type="button"
-              class="rk-side-card rk-side-card--outer rk-side-card--fade-left"
-              data-slot="0"
-              aria-label="Ver proyecto anterior lejano"
-            >
-              <img src="${SHOWCASE_REELS[0].image}" alt="${SHOWCASE_REELS[0].client}" />
-              <span class="rk-side-card-tag">${SHOWCASE_REELS[0].client}</span>
-            </button>
+        <div class="rk-showcase-stage rk-reveal" id="showcase-stage">
+          <div class="rk-sc-deck">
+            <!-- Layer 1: Continuous horizontal card track that slides directly into the phone screen -->
+            <div class="rk-sc-viewport" id="sc-viewport">
+              <div class="rk-sc-track" id="sc-track">
+                ${[0, 1, 2]
+                  .flatMap((copyIdx) =>
+                    SHOWCASE_REELS.map((reel, reelIdx) => {
+                      const slotIdx = copyIdx * SHOWCASE_REELS.length + reelIdx;
+                      return `
+                        <button
+                          type="button"
+                          class="rk-sc-card"
+                          data-sc-slot="${slotIdx}"
+                          data-reel-idx="${reelIdx}"
+                          aria-label="Ver ${reel.client} en el mockup"
+                        >
+                          <img class="rk-sc-poster" src="${reel.image}" alt="${reel.client}" loading="lazy" />
+                          <video
+                            class="rk-sc-video"
+                            src="${reel.video}"
+                            poster="${reel.image}"
+                            muted
+                            loop
+                            playsinline
+                            preload="none"
+                          ></video>
+                          <span class="rk-side-card-tag">${reel.client}</span>
+                        </button>
+                      `;
+                    }),
+                  )
+                  .join('')}
+              </div>
+            </div>
 
-            <button
-              type="button"
-              class="rk-side-card"
-              data-slot="1"
-              aria-label="Ver proyecto anterior"
+            <!-- Layer 2 & 3: Fixed hollow iPhone bezel + gliding floating metric cards -->
+            <div
+              class="rk-sc-phone-anchor"
+              id="sc-phone-anchor"
+              data-chip-pose="${initialShowcaseReel.chipPose ?? 0}"
             >
-              <img src="${SHOWCASE_REELS[1].image}" alt="${SHOWCASE_REELS[1].client}" />
-              <span class="rk-side-card-tag">${SHOWCASE_REELS[1].client}</span>
-            </button>
+              ${renderShowcaseHollowPhone(initialShowcaseReel)}
 
-            <div class="rk-showcase-phone-box">
-              <div class="rk-float-chip rk-float-chip--tl">
+              <div class="rk-float-chip rk-float-chip--a" id="sc-chip-a">
                 <div class="rk-float-chip-val" id="sc-badge-top-val">${initialShowcaseReel.badgeTop.value}</div>
                 <div class="rk-float-chip-lbl" id="sc-badge-top-lbl">${initialShowcaseReel.badgeTop.label}</div>
               </div>
 
-              ${renderPhoneMockup(initialShowcaseReel, 'sc-phone')}
-
-              <div class="rk-float-chip rk-float-chip--br">
+              <div class="rk-float-chip rk-float-chip--b" id="sc-chip-b">
                 <div class="rk-float-chip-val" id="sc-badge-bot-val">${initialShowcaseReel.badgeBottom.value}</div>
                 <div class="rk-float-chip-lbl" id="sc-badge-bot-lbl">${initialShowcaseReel.badgeBottom.label}</div>
               </div>
             </div>
-
-            <button
-              type="button"
-              class="rk-side-card"
-              data-slot="3"
-              aria-label="Ver siguiente proyecto"
-            >
-              <img src="${SHOWCASE_REELS[3].image}" alt="${SHOWCASE_REELS[3].client}" />
-              <span class="rk-side-card-tag">${SHOWCASE_REELS[3].client}</span>
-            </button>
-
-            <button
-              type="button"
-              class="rk-side-card rk-side-card--outer rk-side-card--fade-right"
-              data-slot="4"
-              aria-label="Ver siguiente proyecto lejano"
-            >
-              <img src="${SHOWCASE_REELS[4].image}" alt="${SHOWCASE_REELS[4].client}" />
-              <span class="rk-side-card-tag">${SHOWCASE_REELS[4].client}</span>
-            </button>
           </div>
 
           <div class="rk-phone-controls" style="margin-top: 22px" aria-label="Controles del carrusel de proyectos">
@@ -976,25 +1062,23 @@ function renderApp() {
   `;
 }
 
-function updatePhoneContent(prefix, reel) {
-  const img = document.getElementById(`${prefix}-img`);
-  const avatar = document.getElementById(`${prefix}-avatar`);
-  const likes = document.getElementById(`${prefix}-likes`);
-  const comments = document.getElementById(`${prefix}-comments`);
-  const shares = document.getElementById(`${prefix}-shares`);
-  const client = document.getElementById(`${prefix}-client`);
-  const handle = document.getElementById(`${prefix}-handle`);
-  const caption = document.getElementById(`${prefix}-caption`);
-  const audio = document.getElementById(`${prefix}-audio`);
+function updateShowcaseHud(reel) {
+  const avatar = document.getElementById('sc-phone-avatar');
+  const likes = document.getElementById('sc-phone-likes');
+  const comments = document.getElementById('sc-phone-comments');
+  const shares = document.getElementById('sc-phone-shares');
+  const client = document.getElementById('sc-phone-client');
+  const handle = document.getElementById('sc-phone-handle');
+  const caption = document.getElementById('sc-phone-caption');
+  const audio = document.getElementById('sc-phone-audio');
+  const hudBottom = document.getElementById('sc-phone-hud-bottom');
 
-  if (img) {
-    img.style.opacity = '0.35';
-    window.setTimeout(() => {
-      img.src = reel.image;
-      img.alt = `${reel.client} — Reel producido por Sandos`;
-      img.style.opacity = '1';
-    }, 110);
+  if (hudBottom) {
+    hudBottom.classList.remove('is-swapping');
+    void hudBottom.offsetWidth;
+    hudBottom.classList.add('is-swapping');
   }
+
   if (avatar && reel.avatar) avatar.src = reel.avatar;
   if (likes) likes.textContent = reel.likes;
   if (comments) comments.textContent = reel.comments;
@@ -1006,22 +1090,99 @@ function updatePhoneContent(prefix, reel) {
 }
 
 function initHeroPhone() {
-  let idx = 0;
-  let timer = null;
-  const dots = Array.from(document.querySelectorAll('[data-hero-dot]'));
+  const track = document.getElementById('hero-reels-track');
+  const screen = document.getElementById('hero-phone-screen');
   const stage = document.getElementById('hero-reel-stage');
+  if (!track || !screen) return;
 
-  function goTo(nextIdx) {
-    idx = (nextIdx + HERO_REELS.length) % HERO_REELS.length;
-    updatePhoneContent('hero-phone', HERO_REELS[idx]);
-    dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+  const total = HERO_REELS.length;
+  const slides = Array.from(track.querySelectorAll('.rk-reel-vslide'));
+  const dots = Array.from(document.querySelectorAll('[data-hero-dot]'));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Slots: 0 = clone(last), 1..total = real slides, total+1 = clone(first)
+  let slot = 1;
+  let timer = null;
+  let inView = true;
+  let dragging = false;
+  let dragStartY = 0;
+  let dragDeltaY = 0;
+
+  function realIndexFromSlot(s) {
+    if (s <= 0) return total - 1;
+    if (s >= total + 1) return 0;
+    return s - 1;
   }
 
-  function startAuto() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    stopAuto();
-    timer = window.setInterval(() => goTo(idx + 1), 4600);
+  function applyTrackPosition(animate, extraPx = 0) {
+    track.style.transition = animate && !reducedMotion
+      ? 'transform 0.72s cubic-bezier(0.22, 1, 0.36, 1)'
+      : 'none';
+    const basePct = -(slot * 100);
+    track.style.transform = extraPx
+      ? `translate3d(0, calc(${basePct}% + ${extraPx}px), 0)`
+      : `translate3d(0, ${basePct}%, 0)`;
   }
+
+  function syncVideos() {
+    const activeReal = realIndexFromSlot(slot);
+    const nextReal = (activeReal + 1) % total;
+
+    slides.forEach((slideEl, i) => {
+      const video = slideEl.querySelector('video');
+      if (!video) return;
+      const isCurrent = i === slot;
+      const isNext = Number(slideEl.dataset.realIdx) === nextReal;
+
+      if (isCurrent && inView) {
+        if (video.preload === 'none') video.preload = 'auto';
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        if (!video.paused) video.pause();
+        if (isNext && video.preload !== 'auto') video.preload = 'auto';
+      }
+    });
+
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === activeReal));
+  }
+
+  function normalizeBoundaryIfNeeded() {
+    if (slot === total + 1) {
+      slot = 1;
+      applyTrackPosition(false);
+      void track.offsetHeight;
+    } else if (slot === 0) {
+      slot = total;
+      applyTrackPosition(false);
+      void track.offsetHeight;
+    }
+  }
+
+  function stepBy(delta) {
+    normalizeBoundaryIfNeeded();
+    slot += delta;
+    if (slot > total + 1) slot = total + 1;
+    if (slot < 0) slot = 0;
+    applyTrackPosition(true);
+    syncVideos();
+  }
+
+  function goToReal(targetReal) {
+    normalizeBoundaryIfNeeded();
+    const clamped = ((targetReal % total) + total) % total;
+    slot = clamped + 1;
+    applyTrackPosition(true);
+    syncVideos();
+  }
+
+  track.addEventListener('transitionend', (e) => {
+    if (e.target !== track || e.propertyName !== 'transform') return;
+    if (slot === total + 1 || slot === 0) {
+      normalizeBoundaryIfNeeded();
+      syncVideos();
+    }
+  });
 
   function stopAuto() {
     if (timer) {
@@ -1030,80 +1191,274 @@ function initHeroPhone() {
     }
   }
 
+  function startAuto() {
+    if (reducedMotion || !inView) return;
+    stopAuto();
+    timer = window.setInterval(() => stepBy(1), 4600);
+  }
+
   document.getElementById('hero-prev')?.addEventListener('click', () => {
-    goTo(idx - 1);
+    stepBy(-1);
     startAuto();
   });
   document.getElementById('hero-next')?.addEventListener('click', () => {
-    goTo(idx + 1);
+    stepBy(1);
     startAuto();
   });
   dots.forEach((dot) => {
     dot.addEventListener('click', () => {
-      goTo(Number(dot.dataset.heroDot));
+      goToReal(Number(dot.dataset.heroDot));
       startAuto();
     });
   });
 
+  // Instagram-style vertical swipe / drag inside the hero phone screen
+  screen.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    dragging = true;
+    dragStartY = e.clientY;
+    dragDeltaY = 0;
+    stopAuto();
+    normalizeBoundaryIfNeeded();
+    screen.setPointerCapture?.(e.pointerId);
+  });
+
+  screen.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    dragDeltaY = Math.max(-180, Math.min(180, e.clientY - dragStartY));
+    applyTrackPosition(false, dragDeltaY * 0.55);
+  });
+
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    if (dragDeltaY <= -42) {
+      stepBy(1);
+    } else if (dragDeltaY >= 42) {
+      stepBy(-1);
+    } else {
+      applyTrackPosition(true);
+    }
+    dragDeltaY = 0;
+    startAuto();
+  }
+
+  screen.addEventListener('pointerup', endDrag);
+  screen.addEventListener('pointercancel', endDrag);
+
   stage?.addEventListener('mouseenter', stopAuto);
   stage?.addEventListener('mouseleave', startAuto);
+
+  if ('IntersectionObserver' in window && stage) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+        syncVideos();
+        if (inView) startAuto();
+        else stopAuto();
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(stage);
+  }
+
+  applyTrackPosition(false);
+  syncVideos();
   startAuto();
 }
 
 function initShowcaseCarousel() {
-  let active = 2;
+  const stage = document.getElementById('showcase-stage');
+  const track = document.getElementById('sc-track');
+  const anchor = document.getElementById('sc-phone-anchor');
+  if (!stage || !track || !anchor) return;
+
   const total = SHOWCASE_REELS.length;
-  const sideBtns = Array.from(document.querySelectorAll('#showcase-row .rk-side-card'));
+  const cards = Array.from(track.querySelectorAll('.rk-sc-card'));
   const dots = Array.from(document.querySelectorAll('[data-sc-dot]'));
   const topVal = document.getElementById('sc-badge-top-val');
   const topLbl = document.getElementById('sc-badge-top-lbl');
   const botVal = document.getElementById('sc-badge-bot-val');
   const botLbl = document.getElementById('sc-badge-bot-lbl');
+  const chipA = document.getElementById('sc-chip-a');
+  const chipB = document.getElementById('sc-chip-b');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Relative offsets for the 4 side cards around the center phone: -2, -1, +1, +2
-  const offsets = [-2, -1, 1, 2];
+  // Middle copy starts at index `total` (6..11 for 6 reels)
+  let slot = total + 2;
+  let timer = null;
+  let inView = false;
 
-  function renderState(nextIndex) {
-    active = (nextIndex + total) % total;
-    const centerReel = SHOWCASE_REELS[active];
-    updatePhoneContent('sc-phone', centerReel);
+  function getMetrics() {
+    const firstCard = cards[0];
+    const cardWidth = firstCard ? firstCard.offsetWidth : 266;
+    const gap = parseFloat(window.getComputedStyle(track).gap || '4') || 4;
+    return { cardWidth, gap, step: cardWidth + gap };
+  }
+
+  function applyCardClasses() {
+    cards.forEach((card, i) => {
+      const diff = i - slot;
+      card.classList.toggle('is-center', diff === 0);
+      card.classList.toggle('is-prev-1', diff === -1);
+      card.classList.toggle('is-next-1', diff === 1);
+      card.classList.toggle('is-prev-2', diff === -2);
+      card.classList.toggle('is-next-2', diff === 2);
+      card.classList.toggle('is-far', Math.abs(diff) > 2);
+
+      const video = card.querySelector('video');
+      if (!video) return;
+      if (diff === 0 && inView) {
+        if (video.preload === 'none') video.preload = 'auto';
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        if (!video.paused) video.pause();
+      }
+    });
+  }
+
+  function applyTrackTransform(animate) {
+    const { cardWidth, step } = getMetrics();
+    const offsetX = -(slot * step + cardWidth / 2);
+    track.style.transition = animate && !reducedMotion
+      ? 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)'
+      : 'none';
+    track.style.transform = `translate3d(${offsetX}px, -50%, 0)`;
+  }
+
+  function syncHudAndChips(animateChips) {
+    const realIdx = ((slot % total) + total) % total;
+    const centerReel = SHOWCASE_REELS[realIdx];
+
+    updateShowcaseHud(centerReel);
+    anchor.dataset.chipPose = String(centerReel.chipPose ?? realIdx);
+
+    if (animateChips) {
+      [chipA, chipB].forEach((chip) => {
+        if (!chip) return;
+        chip.classList.remove('is-popping');
+        void chip.offsetWidth;
+        chip.classList.add('is-popping');
+      });
+    }
 
     if (topVal) topVal.textContent = centerReel.badgeTop.value;
     if (topLbl) topLbl.textContent = centerReel.badgeTop.label;
     if (botVal) botVal.textContent = centerReel.badgeBottom.value;
     if (botLbl) botLbl.textContent = centerReel.badgeBottom.label;
 
-    sideBtns.forEach((btn, i) => {
-      const targetIdx = (active + offsets[i] + total) % total;
-      const item = SHOWCASE_REELS[targetIdx];
-      const img = btn.querySelector('img');
-      const tag = btn.querySelector('.rk-side-card-tag');
-      if (img) {
-        img.src = item.image;
-        img.alt = item.client;
-      }
-      if (tag) tag.textContent = item.client;
-      btn.dataset.targetIndex = String(targetIdx);
-      btn.setAttribute('aria-label', `Ver ${item.client} en el centro`);
-    });
-
-    dots.forEach((dot, i) => dot.classList.toggle('is-active', i === active));
+    dots.forEach((dot, i) => dot.classList.toggle('is-active', i === realIdx));
   }
 
-  sideBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = Number(btn.dataset.targetIndex);
-      if (!Number.isNaN(target)) renderState(target);
+  function recenterMiddleRingIfNeeded() {
+    if (slot < total || slot >= total * 2) {
+      const normalized = total + (((slot % total) + total) % total);
+      slot = normalized;
+      track.classList.add('is-instant');
+      applyCardClasses();
+      applyTrackTransform(false);
+      void track.offsetWidth;
+      track.classList.remove('is-instant');
+    }
+  }
+
+  function moveToSlot(nextSlot, animate = true) {
+    recenterMiddleRingIfNeeded();
+    // Keep target within [2, total*3 - 3] so 2 side cards always exist on both sides
+    const minSlot = 2;
+    const maxSlot = cards.length - 3;
+    slot = Math.max(minSlot, Math.min(maxSlot, nextSlot));
+    applyCardClasses();
+    applyTrackTransform(animate);
+    syncHudAndChips(animate);
+  }
+
+  function stepBy(delta) {
+    recenterMiddleRingIfNeeded();
+    moveToSlot(slot + delta, true);
+  }
+
+  function goToReal(targetReal) {
+    recenterMiddleRingIfNeeded();
+    const curReal = ((slot % total) + total) % total;
+    let delta = targetReal - curReal;
+    if (delta > total / 2) delta -= total;
+    if (delta < -total / 2) delta += total;
+    if (delta === 0) return;
+    moveToSlot(slot + delta, true);
+  }
+
+  track.addEventListener('transitionend', (e) => {
+    if (e.target !== track || e.propertyName !== 'transform') return;
+    recenterMiddleRingIfNeeded();
+  });
+
+  function stopAuto() {
+    if (timer) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function startAuto() {
+    if (reducedMotion || !inView) return;
+    stopAuto();
+    timer = window.setInterval(() => stepBy(1), 3900);
+  }
+
+  cards.forEach((card, i) => {
+    card.addEventListener('click', () => {
+      const diff = i - slot;
+      if (diff === 0) return;
+      stepBy(Math.max(-2, Math.min(2, diff)));
+      startAuto();
     });
   });
 
-  document.getElementById('sc-prev')?.addEventListener('click', () => renderState(active - 1));
-  document.getElementById('sc-next')?.addEventListener('click', () => renderState(active + 1));
+  document.getElementById('sc-prev')?.addEventListener('click', () => {
+    stepBy(-1);
+    startAuto();
+  });
+  document.getElementById('sc-next')?.addEventListener('click', () => {
+    stepBy(1);
+    startAuto();
+  });
   dots.forEach((dot) => {
-    dot.addEventListener('click', () => renderState(Number(dot.dataset.scDot)));
+    dot.addEventListener('click', () => {
+      goToReal(Number(dot.dataset.scDot));
+      startAuto();
+    });
   });
 
-  renderState(active);
+  stage.addEventListener('mouseenter', stopAuto);
+  stage.addEventListener('mouseleave', startAuto);
+
+  window.addEventListener('resize', () => {
+    applyTrackTransform(false);
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+        applyCardClasses();
+        if (inView) startAuto();
+        else stopAuto();
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(stage);
+  } else {
+    inView = true;
+  }
+
+  track.classList.add('is-instant');
+  applyCardClasses();
+  applyTrackTransform(false);
+  syncHudAndChips(false);
+  void track.offsetWidth;
+  track.classList.remove('is-instant');
 }
 
 function initFaq() {

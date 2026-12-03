@@ -552,17 +552,66 @@ a {
   transition: opacity 0.4s ease, transform 0.65s var(--ease);
 }
 
+/* Hero Vertical Instagram Reels Swipe Stack */
+.rk-iphone-screen--swipe {
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-x;
+}
+
+.rk-iphone-screen--swipe:active {
+  cursor: grabbing;
+}
+
+.rk-reels-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.rk-reels-vtrack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.rk-reel-vslide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0b0d;
+}
+
+.rk-reel-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .rk-iphone-scrim {
   position: absolute;
   inset: 0;
   background:
     linear-gradient(180deg, rgba(11, 11, 13, 0.56) 0%, transparent 26%, transparent 52%, rgba(11, 11, 13, 0.86) 100%);
   z-index: 2;
+  pointer-events: none;
 }
 
 .rk-iphone-top {
-  position: relative;
-  z-index: 4;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
   padding: 42px 16px 0;
   display: flex;
   justify-content: center;
@@ -570,7 +619,9 @@ a {
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.68);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
 }
 
 .rk-iphone-top strong {
@@ -1335,105 +1386,280 @@ a {
 .rk-showcase {
   padding: 84px 0 64px;
   text-align: center;
+  overflow-x: clip;
 }
 
 .rk-showcase-stage {
   position: relative;
-  max-width: 1260px;
-  margin: 56px auto 0;
-  padding-inline: 24px;
+  max-width: 1320px;
+  margin: 52px auto 0;
+  padding-inline: 16px;
 }
 
-.rk-carousel-row {
+.rk-sc-deck {
+  position: relative;
+  width: 100%;
+  height: 600px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
 }
 
-.rk-side-card {
+/* Layer 1: Horizontal sliding infinite track — cards slide directly into the centered phone */
+.rk-sc-viewport {
   position: relative;
-  width: 205px;
-  height: 416px;
-  border-radius: 26px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.42) 6%, #000 17%, #000 83%, rgba(0, 0, 0, 0.42) 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.42) 6%, #000 17%, #000 83%, rgba(0, 0, 0, 0.42) 94%, transparent 100%);
+}
+
+.rk-sc-track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  will-change: transform;
+}
+
+.rk-sc-track.is-instant,
+.rk-sc-track.is-instant .rk-sc-card,
+.rk-sc-track.is-instant .rk-sc-video,
+.rk-sc-track.is-instant .rk-side-card-tag {
+  transition: none !important;
+}
+
+.rk-sc-card {
+  position: relative;
+  width: 266px;
+  height: 552px;
+  border-radius: 36px;
   overflow: hidden;
   border: 0;
   padding: 0;
   background: #141418;
   cursor: pointer;
   flex-shrink: 0;
-  box-shadow: 0 16px 34px rgba(15, 15, 18, 0.12);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), opacity 0.35s ease;
+  transform: scale(0.77);
+  opacity: 0.92;
+  box-shadow: 0 18px 36px rgba(15, 15, 18, 0.14);
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease,
+    box-shadow 0.6s ease;
+  will-change: transform;
 }
 
-.rk-side-card img {
+.rk-sc-card.is-prev-2 {
+  transform: translate3d(38px, 0, 0) scale(0.77);
+  opacity: 0.78;
+}
+
+.rk-sc-card.is-next-2 {
+  transform: translate3d(-38px, 0, 0) scale(0.77);
+  opacity: 0.78;
+}
+
+.rk-sc-card.is-prev-1,
+.rk-sc-card.is-next-1 {
+  transform: translate3d(0, 0, 0) scale(0.77);
+  opacity: 0.96;
+}
+
+.rk-sc-card.is-prev-1:hover,
+.rk-sc-card.is-next-1:hover {
+  transform: translate3d(0, -6px, 0) scale(0.79);
+  box-shadow: 0 24px 44px rgba(219, 60, 138, 0.22);
+}
+
+.rk-sc-card.is-far {
+  opacity: 0.4;
+}
+
+/* Active card scales to 1.0 and locks seamlessly inside the fixed hollow iPhone screen */
+.rk-sc-card.is-center {
+  transform: translate3d(0, 0, 0) scale(1);
+  border-radius: 37px;
+  opacity: 1;
+  cursor: default;
+  box-shadow: none;
+  z-index: 3;
+}
+
+.rk-sc-poster,
+.rk-sc-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s var(--ease);
+  display: block;
 }
 
-.rk-side-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 22px 42px rgba(219, 60, 138, 0.22);
+.rk-sc-video {
+  opacity: 0;
+  transition: opacity 0.45s ease;
 }
 
-.rk-side-card:hover img {
-  transform: scale(1.04);
-}
-
-.rk-side-card--fade-left {
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, #000 58%);
-  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, #000 58%);
-}
-
-.rk-side-card--fade-right {
-  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.18) 0%, #000 58%);
-  -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.18) 0%, #000 58%);
+.rk-sc-card.is-center .rk-sc-video {
+  opacity: 1;
 }
 
 .rk-side-card-tag {
   position: absolute;
-  left: 12px;
-  bottom: 12px;
-  padding: 5px 11px;
+  left: 14px;
+  bottom: 14px;
+  z-index: 3;
+  padding: 5px 12px;
   border-radius: 999px;
   background: rgba(11, 11, 13, 0.72);
   backdrop-filter: blur(8px);
   color: #ffffff;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 500;
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-.rk-showcase-phone-box {
-  position: relative;
-  flex-shrink: 0;
-  z-index: 5;
+.rk-sc-card.is-center .rk-side-card-tag {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
 }
 
+/* Layer 2: Fixed hollow iPhone bezel + Reels HUD overlay sitting OVER the center card */
+.rk-sc-phone-anchor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 286px;
+  height: 572px;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.rk-iphone--hollow {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 10px solid #16161d;
+  box-shadow:
+    0 34px 70px -16px rgba(15, 15, 18, 0.34),
+    0 8px 22px rgba(15, 15, 18, 0.18),
+    0 0 0 1.5px rgba(255, 255, 255, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.rk-iphone-screen--hollow {
+  background: transparent;
+  border-radius: 36px;
+}
+
+.rk-iphone-scrim--hollow {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(219, 60, 138, 0.28) 0%,
+      rgba(11, 11, 13, 0.38) 18%,
+      transparent 34%,
+      transparent 54%,
+      rgba(11, 11, 13, 0.86) 100%
+    );
+}
+
+.rk-iphone-bottom.is-swapping {
+  animation: rk-hud-fade 0.45s var(--ease) both;
+}
+
+@keyframes rk-hud-fade {
+  from {
+    opacity: 0.25;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Layer 3: Floating metric chips that glide smoothly around the mockup on each slide */
 .rk-float-chip {
   position: absolute;
-  z-index: 8;
+  top: 0;
+  left: 0;
+  z-index: 9;
   padding: 13px 16px;
   border-radius: 16px;
   background: linear-gradient(135deg, #fff5fa 0%, #fad8ea 100%);
-  border: 1px solid rgba(219, 60, 138, 0.2);
-  box-shadow: 0 14px 32px rgba(219, 60, 138, 0.22);
+  border: 1px solid rgba(219, 60, 138, 0.24);
+  box-shadow:
+    0 16px 34px rgba(219, 60, 138, 0.24),
+    0 2px 8px rgba(15, 15, 18, 0.08);
   text-align: left;
-  min-width: 132px;
-  transition: transform 0.3s var(--ease);
+  min-width: 138px;
+  will-change: transform;
+  transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.rk-float-chip--tl {
-  top: 108px;
-  left: -76px;
-  transform: rotate(-6deg);
+.rk-float-chip--a {
+  transform: translate3d(var(--chip-a-x, -92px), var(--chip-a-y, 108px), 0) rotate(var(--chip-a-r, -6deg));
 }
 
-.rk-float-chip--br {
-  bottom: 84px;
-  right: -72px;
-  transform: rotate(-5deg);
+.rk-float-chip--b {
+  transform: translate3d(var(--chip-b-x, 214px), var(--chip-b-y, 404px), 0) rotate(var(--chip-b-r, -5deg));
+}
+
+.rk-float-chip.is-popping .rk-float-chip-val,
+.rk-float-chip.is-popping .rk-float-chip-lbl {
+  animation: rk-chip-text 0.48s var(--ease) both;
+}
+
+@keyframes rk-chip-text {
+  from {
+    opacity: 0.25;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Curated subtle glide poses for the two metric cards as slides advance */
+.rk-sc-phone-anchor[data-chip-pose="0"] {
+  --chip-a-x: -92px; --chip-a-y: 108px; --chip-a-r: 6deg;
+  --chip-b-x: 214px; --chip-b-y: 404px; --chip-b-r: -6deg;
+}
+
+.rk-sc-phone-anchor[data-chip-pose="1"] {
+  --chip-a-x: -86px; --chip-a-y: 344px; --chip-a-r: -7deg;
+  --chip-b-x: 208px; --chip-b-y: 146px; --chip-b-r: 5deg;
+}
+
+.rk-sc-phone-anchor[data-chip-pose="2"] {
+  --chip-a-x: -96px; --chip-a-y: 230px; --chip-a-r: 4deg;
+  --chip-b-x: 216px; --chip-b-y: 332px; --chip-b-r: -5deg;
+}
+
+.rk-sc-phone-anchor[data-chip-pose="3"] {
+  --chip-a-x: -82px; --chip-a-y: 132px; --chip-a-r: -5deg;
+  --chip-b-x: 204px; --chip-b-y: 420px; --chip-b-r: 6deg;
+}
+
+.rk-sc-phone-anchor[data-chip-pose="4"] {
+  --chip-a-x: -90px; --chip-a-y: 312px; --chip-a-r: 5deg;
+  --chip-b-x: 212px; --chip-b-y: 170px; --chip-b-r: -6deg;
+}
+
+.rk-sc-phone-anchor[data-chip-pose="5"] {
+  --chip-a-x: -88px; --chip-a-y: 182px; --chip-a-r: -4deg;
+  --chip-b-x: 210px; --chip-b-y: 368px; --chip-b-r: 5deg;
 }
 
 .rk-float-chip-val {
@@ -2497,17 +2723,9 @@ a {
     height: 165px;
   }
 
-  .rk-side-card {
-    width: 168px;
-    height: 360px;
-  }
-
-  .rk-float-chip--tl {
-    left: -46px;
-  }
-
-  .rk-float-chip--br {
-    right: -44px;
+  .rk-sc-phone-anchor[data-chip-pose] {
+    --chip-a-x: -54px;
+    --chip-b-x: 190px;
   }
 
   .rk-process-cards {
@@ -2565,8 +2783,9 @@ a {
     order: 0;
   }
 
-  .rk-side-card--outer {
-    display: none;
+  .rk-sc-card.is-prev-2,
+  .rk-sc-card.is-next-2 {
+    opacity: 0.28;
   }
 
   .rk-faq-grid,
@@ -2640,27 +2859,217 @@ a {
     min-height: 420px;
   }
 
-  .rk-side-card {
+  .rk-showcase-stage {
+    padding-inline: 0;
+  }
+
+  .rk-sc-deck {
+    height: 468px;
+  }
+
+  .rk-sc-viewport {
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 2%,
+      rgba(0, 0, 0, 0.45) 7%,
+      #000 14%,
+      #000 86%,
+      rgba(0, 0, 0, 0.45) 93%,
+      transparent 98%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 2%,
+      rgba(0, 0, 0, 0.45) 7%,
+      #000 14%,
+      #000 86%,
+      rgba(0, 0, 0, 0.45) 93%,
+      transparent 98%,
+      transparent 100%
+    );
+  }
+
+  .rk-sc-track {
+    gap: 14px;
+  }
+
+  .rk-sc-phone-anchor {
+    width: 208px;
+    height: 432px;
+  }
+
+  .rk-iphone--hollow {
+    width: 100%;
+    height: 100%;
+    border-width: 8px;
+    border-radius: 38px;
+  }
+
+  .rk-iphone-screen--hollow {
+    border-radius: 30px;
+  }
+
+  .rk-iphone--hollow .rk-iphone-island {
+    top: 8px;
+    width: 64px;
+    height: 18px;
+  }
+
+  .rk-iphone--hollow .rk-iphone-top {
+    padding: 32px 10px 0;
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .rk-iphone--hollow .rk-iphone-rail {
+    right: 8px;
+    bottom: 58px;
+    gap: 9px;
+  }
+
+  .rk-iphone--hollow .rk-rail-avatar {
+    width: 26px;
+    height: 26px;
+    border-width: 1.5px;
+  }
+
+  .rk-iphone--hollow .rk-rail-stat {
+    font-size: 9px;
+    gap: 2px;
+  }
+
+  .rk-iphone--hollow .rk-rail-stat svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .rk-iphone--hollow .rk-iphone-bottom {
+    left: 10px;
+    right: 42px;
+    bottom: 46px;
+  }
+
+  .rk-iphone--hollow .rk-reel-client-pill {
+    padding: 2px 7px;
+    font-size: 8.5px;
+    margin-bottom: 4px;
+  }
+
+  .rk-iphone--hollow .rk-reel-handle {
+    font-size: 10.5px;
+  }
+
+  .rk-iphone--hollow .rk-reel-caption {
+    font-size: 9.5px;
+    line-height: 1.32;
+    margin-bottom: 4px;
+  }
+
+  .rk-iphone--hollow .rk-reel-audio {
+    font-size: 8.5px;
+  }
+
+  .rk-iphone--hollow .rk-reel-audio span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rk-iphone--hollow .rk-iphone-tabbar {
+    height: 38px;
+    padding: 0 8px;
+  }
+
+  .rk-iphone--hollow .rk-iphone-tabbar svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .rk-iphone--hollow .rk-tab-plus {
+    width: 24px;
+    height: 16px;
+    font-size: 12px;
+  }
+
+  .rk-sc-card {
+    width: 192px;
+    height: 416px;
+    border-radius: 28px;
+    transform: scale(0.9);
+  }
+
+  .rk-sc-card.is-prev-1,
+  .rk-sc-card.is-next-1 {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.98;
+  }
+
+  .rk-sc-card.is-prev-1:hover,
+  .rk-sc-card.is-next-1:hover {
+    transform: translate3d(0, -4px, 0) scale(0.91);
+  }
+
+  .rk-sc-card.is-center {
+    transform: translate3d(0, 0, 0) scale(1);
+    border-radius: 30px;
+    opacity: 1;
+  }
+
+  .rk-sc-card.is-prev-2,
+  .rk-sc-card.is-next-2 {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.72;
+  }
+
+  .rk-side-card-tag {
     display: none;
   }
 
   .rk-float-chip {
-    min-width: 112px;
-    padding: 10px 12px;
+    min-width: 104px;
+    padding: 9px 11px;
+    border-radius: 13px;
   }
 
-  .rk-float-chip--tl {
-    top: 66px;
-    left: -14px;
+  .rk-sc-phone-anchor[data-chip-pose="0"] {
+    --chip-a-x: -42px; --chip-a-y: 80px; --chip-a-r: 4deg;
+    --chip-b-x: 132px; --chip-b-y: 286px; --chip-b-r: -4deg;
   }
 
-  .rk-float-chip--br {
-    bottom: 62px;
-    right: -14px;
+  .rk-sc-phone-anchor[data-chip-pose="1"] {
+    --chip-a-x: -40px; --chip-a-y: 256px; --chip-a-r: -5deg;
+    --chip-b-x: 130px; --chip-b-y: 104px; --chip-b-r: 4deg;
+  }
+
+  .rk-sc-phone-anchor[data-chip-pose="2"] {
+    --chip-a-x: -42px; --chip-a-y: 166px; --chip-a-r: 3deg;
+    --chip-b-x: 132px; --chip-b-y: 248px; --chip-b-r: -4deg;
+  }
+
+  .rk-sc-phone-anchor[data-chip-pose="3"] {
+    --chip-a-x: -40px; --chip-a-y: 96px; --chip-a-r: -4deg;
+    --chip-b-x: 130px; --chip-b-y: 294px; --chip-b-r: 4deg;
+  }
+
+  .rk-sc-phone-anchor[data-chip-pose="4"] {
+    --chip-a-x: -42px; --chip-a-y: 234px; --chip-a-r: 4deg;
+    --chip-b-x: 130px; --chip-b-y: 120px; --chip-b-r: -5deg;
+  }
+
+  .rk-sc-phone-anchor[data-chip-pose="5"] {
+    --chip-a-x: -40px; --chip-a-y: 134px; --chip-a-r: -3deg;
+    --chip-b-x: 132px; --chip-b-y: 268px; --chip-b-r: 4deg;
   }
 
   .rk-float-chip-val {
-    font-size: 16px;
+    font-size: 14.5px;
+  }
+
+  .rk-float-chip-lbl {
+    font-size: 10px;
   }
 
   .rk-process-grid-lines {
