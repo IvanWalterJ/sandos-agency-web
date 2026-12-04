@@ -2,7 +2,8 @@ export const BRAND = {
   name: 'SANDOS',
   handle: '@sandosagency',
   instagramUrl: 'https://www.instagram.com/sandosagency/',
-  whatsappUrl: 'https://wa.link/j0lsf6',
+  whatsappPhone: '541158591653',
+  whatsappUrl: 'https://wa.me/541158591653',
   locations: 'Neuquén + Buenos Aires',
   locationsShort: 'NQN • BUE',
   tagline: 'Agencia creativa de marketing, contenido y producción audiovisual',
@@ -222,7 +223,7 @@ export function buildWhatsAppBriefUrl({
     `• Qué necesito: ${cleanNeeds}`,
   ].filter(Boolean);
 
-  return `${BRAND.whatsappUrl}?text=${encodeURIComponent(lines.join('\n'))}`;
+  return `https://wa.me/${BRAND.whatsappPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
 export const HERO_CARDS = [
