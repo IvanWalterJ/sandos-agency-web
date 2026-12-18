@@ -112,7 +112,11 @@ function brandFontPreviewPlugin() {
     },
     transformIndexHtml(html, ctx) {
       if (!hasPreviewArchives()) return html;
-      if (ctx?.path?.includes('nueva') || ctx?.path?.includes('clasica')) return html;
+      if (
+        ctx?.path?.includes('nueva') ||
+        ctx?.path?.includes('clasica') ||
+        ctx?.path?.includes('institucional')
+      ) return html;
       return html.replace(
         '</head>',
         '    <link rel="stylesheet" href="/src/brand-preview.css" />\n  </head>',
@@ -135,6 +139,8 @@ export default defineConfig(({ command }) => {
           main: resolve(__dirname, 'index.html'),
           clasica: resolve(__dirname, 'clasica.html'),
           nueva: resolve(__dirname, 'nueva.html'),
+          institucionalClasica: resolve(__dirname, 'institucional-clasica.html'),
+          institucionalNueva: resolve(__dirname, 'institucional-nueva.html'),
         },
       },
     },
